@@ -1,0 +1,29 @@
+{
+  "timestamp": "2026-11-24T20:13:41+00:00",
+  "mode": "stress",
+  "kernel_interfaces_written": false,
+  "configuration": {
+    "stress_fraction": 0.85,
+    "frag_mib": 1202,
+    "thp_mib": 706,
+    "hold_seconds": 5.0,
+    "mem_total_mib": 1902,
+    "mem_available_before_mib": 1415
+  },
+  "aborted": true,
+  "aborted_reason": "Aborted: MemAvailable fell below 10% of MemTotal during THP phase",
+  "thp_allocation_latency_ms": 233.4,
+  "total_duration_seconds": 0.974,
+  "vmstat_deltas": {
+    "thp_fault_alloc": 184,
+    "thp_fault_fallback": 134,
+    "compact_stall": 536,
+    "compact_success": 128,
+    "compact_fail": 408,
+    "compact_migrate_scanned": 140421,
+    "compact_free_scanned": 201430
+  },
+  "limitations": [
+    "VM counters are system-wide and not attributable solely to this process."
+  ]
+}

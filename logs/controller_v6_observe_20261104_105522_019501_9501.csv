@@ -1,0 +1,6 @@
+timestamp,elapsed_seconds,memory_pressure_pct,low_order_free_pages_pct,high_order_blocks_all_zones,high_order_baseline_blocks,high_order_baseline_state,high_order_change_pct,high_order_loss_pct,thp_demand_score,compaction_cost_score,score,mode,state,reason,transition_streak,action,kernel_interfaces_written,telemetry_errors
+2026-11-04T10:55:22.019+05:30,0.0,38.3,40.52,105,,WARMING_UP,,,,,,LOW,OBSERVE_ONLY,"Missing or invalid signals: high_order_loss, thp_demand, compaction_cost",0,NO_KERNEL_WRITE,False,
+2026-11-04T10:55:27.024+05:30,5.005,38.2,41.76,105,,WARMING_UP,,,,,,LOW,OBSERVE_ONLY,"Missing or invalid signals: high_order_loss, thp_demand, compaction_cost",0,NO_KERNEL_WRITE,False,
+2026-11-04T10:55:32.026+05:30,10.007,39.43,41.75,78,,WARMING_UP,,,,,,LOW,OBSERVE_ONLY,"Missing or invalid signals: high_order_loss, thp_demand, compaction_cost",0,NO_KERNEL_WRITE,False,
+2026-11-04T10:55:37.026+05:30,15.007,38.97,46.7,84,,WARMING_UP,,,,,,LOW,OBSERVE_ONLY,"Missing or invalid signals: high_order_loss, thp_demand, compaction_cost",0,NO_KERNEL_WRITE,False,
+2026-11-04T10:55:42.025+05:30,20.006,38.98,45.7,86,,BASELINE_REJECTED,,,,,,LOW,OBSERVE_ONLY,"Missing or invalid signals: high_order_loss, thp_demand, compaction_cost",0,NO_KERNEL_WRITE,False,Sample window exceeds the configured stability range

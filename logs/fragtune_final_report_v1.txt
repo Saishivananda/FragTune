@@ -1,0 +1,35 @@
+FRAGTUNE — CONSOLIDATED EXPERIMENT REPORT V1
+================================================
+Purpose: summarize two recorded workload experiments.
+Zone: Normal. Large-block metric: actual free blocks at orders >= 9.
+Policy thresholds are experimental, not production-validated.
+No kernel settings are changed by this report.
+
+WORKLOAD PID 6221
+--------------------------------
+Baseline actual order>=9 blocks: 772.00
+BASELINE: n=4, actual_order>=9_blocks_avg=772.00, change_vs_baseline=-0.00%, free_pages_avg=790488, matched_pressure_avg=7.62% (n=4)
+ALLOCATING_AND_HELD: n=4, actual_order>=9_blocks_avg=742.00, change_vs_baseline=-3.89%, free_pages_avg=765470, matched_pressure_avg=9.30% (n=4)
+RELEASING: n=4, actual_order>=9_blocks_avg=760.50, change_vs_baseline=-1.49%, free_pages_avg=781699, matched_pressure_avg=7.66% (n=4)
+Combined qualifying samples: 0
+Maximum consecutive qualifying samples: 0
+Experimental trigger result: NOT MET
+
+WORKLOAD PID 6428
+--------------------------------
+Baseline actual order>=9 blocks: 772.00
+BASELINE: n=4, actual_order>=9_blocks_avg=772.00, change_vs_baseline=-0.00%, free_pages_avg=790111, matched_pressure_avg=8.06% (n=4)
+ALLOCATING_AND_HELD: n=4, actual_order>=9_blocks_avg=731.25, change_vs_baseline=-5.28%, free_pages_avg=756429, matched_pressure_avg=8.93% (n=4)
+RELEASING: n=3, actual_order>=9_blocks_avg=770.00, change_vs_baseline=-0.26%, free_pages_avg=788794, matched_pressure_avg=7.70% (n=3)
+Combined qualifying samples: 0
+Maximum consecutive qualifying samples: 0
+Experimental trigger result: NOT MET
+
+OVERALL INTERPRETATION
+--------------------------------
+The workload coincided with reductions in actual high-order free blocks.
+The measured memory pressure remained below the experimental 20% trigger.
+Therefore, the combined three-consecutive-sample rule did not trigger.
+Two runs are preliminary evidence, not sufficient validation.
+No claim of improved compaction or allocation performance is established.
+

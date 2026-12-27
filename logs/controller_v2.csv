@@ -1,0 +1,8 @@
+timestamp,memory_pressure_pct,normal_order9_blocks,baseline_order9_blocks,compaction_proactiveness,compact_success_delta,recommendation,consecutive_samples,confirmed,action,reason
+2026-10-15T15:46:37+00:00,7.45,769,769,20,,OBSERVE_ONLY,1,False,NO_KERNEL_WRITE,Experimental conditions not met
+2026-10-15T15:46:42+00:00,7.46,769,769,20,0,OBSERVE_ONLY,2,False,NO_KERNEL_WRITE,Experimental conditions not met
+2026-10-15T15:46:47+00:00,7.45,769,769,20,0,OBSERVE_ONLY,3,False,NO_KERNEL_WRITE,Experimental conditions not met
+2026-10-15T15:46:52+00:00,7.45,769,769,20,0,OBSERVE_ONLY,4,False,NO_KERNEL_WRITE,Experimental conditions not met
+2026-10-15T15:46:57+00:00,7.45,769,769,20,0,OBSERVE_ONLY,5,False,NO_KERNEL_WRITE,Experimental conditions not met
+2026-10-15T15:47:02+00:00,7.45,769,769,20,0,OBSERVE_ONLY,6,False,NO_KERNEL_WRITE,Experimental conditions not met
+2026-10-15T15:47:07+00:00,7.45,769,769,20,0,OBSERVE_ONLY,7,False,NO_KERNEL_WRITE,Experimental conditions not met

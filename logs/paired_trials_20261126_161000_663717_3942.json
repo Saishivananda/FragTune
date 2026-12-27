@@ -1,0 +1,3569 @@
+{
+  "timestamp": "2026-11-26T16:10:00+00:00",
+  "system_info": {
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "ram_total_mib": 7785,
+    "swap_total_mib": 2048,
+    "thp_enabled": "always [madvise] never",
+    "thp_defrag": "always defer defer+madvise [madvise] never"
+  },
+  "thp_enabled": "always [madvise] never",
+  "thp_defrag": "always defer defer+madvise [madvise] never",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2",
+  "ram_total_mib": 7785,
+  "swap_total_mib": 2048,
+  "plan": {
+    "kernel_release": "6.18.58.1-microsoft-standard-WSL2",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "ram_total_mib": 7785,
+    "swap_total_mib": 2048,
+    "thp_enabled": "always [madvise] never",
+    "thp_defrag": "always defer defer+madvise [madvise] never",
+    "mem_available_mib": 7230,
+    "initial_compaction_proactiveness": 20,
+    "workload_mode": "standard",
+    "workload_total_mib": 512,
+    "workload_thp_mib": 128,
+    "stress_fraction": null,
+    "quiet_seconds": null,
+    "cycles": null,
+    "low_floor": 20,
+    "min_change_interval_seconds": 10.0,
+    "monitor_duration_seconds": 35.0,
+    "equalized_interval_signals": true,
+    "reset_between_trials": true,
+    "drop_caches": false,
+    "schedule": [
+      [
+        0,
+        "static-0"
+      ],
+      [
+        0,
+        "static-default"
+      ],
+      [
+        0,
+        "static-80"
+      ],
+      [
+        0,
+        "adaptive"
+      ],
+      [
+        0,
+        "adaptive-v7"
+      ],
+      [
+        1,
+        "static-default"
+      ],
+      [
+        1,
+        "static-80"
+      ],
+      [
+        1,
+        "adaptive"
+      ],
+      [
+        1,
+        "adaptive-v7"
+      ],
+      [
+        1,
+        "static-0"
+      ],
+      [
+        2,
+        "static-80"
+      ],
+      [
+        2,
+        "adaptive"
+      ],
+      [
+        2,
+        "adaptive-v7"
+      ],
+      [
+        2,
+        "static-0"
+      ],
+      [
+        2,
+        "static-default"
+      ],
+      [
+        3,
+        "adaptive"
+      ],
+      [
+        3,
+        "adaptive-v7"
+      ],
+      [
+        3,
+        "static-0"
+      ],
+      [
+        3,
+        "static-default"
+      ],
+      [
+        3,
+        "static-80"
+      ],
+      [
+        4,
+        "adaptive-v7"
+      ],
+      [
+        4,
+        "static-0"
+      ],
+      [
+        4,
+        "static-default"
+      ],
+      [
+        4,
+        "static-80"
+      ],
+      [
+        4,
+        "adaptive"
+      ],
+      [
+        5,
+        "static-0"
+      ],
+      [
+        5,
+        "static-default"
+      ],
+      [
+        5,
+        "static-80"
+      ],
+      [
+        5,
+        "adaptive"
+      ],
+      [
+        5,
+        "adaptive-v7"
+      ],
+      [
+        6,
+        "static-default"
+      ],
+      [
+        6,
+        "static-80"
+      ],
+      [
+        6,
+        "adaptive"
+      ],
+      [
+        6,
+        "adaptive-v7"
+      ],
+      [
+        6,
+        "static-0"
+      ],
+      [
+        7,
+        "static-80"
+      ],
+      [
+        7,
+        "adaptive"
+      ],
+      [
+        7,
+        "adaptive-v7"
+      ],
+      [
+        7,
+        "static-0"
+      ],
+      [
+        7,
+        "static-default"
+      ]
+    ],
+    "apply_enabled": true
+  },
+  "trials": [
+    {
+      "pair_index": 0,
+      "trial_type": "static-0",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_154116_594806_3943.csv",
+      "workload_json": "frag_workload_20261126_154130_995903_3944.json",
+      "controller_cpu_seconds": 0.1956,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1956,
+      "start_high_order_blocks": 1752,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_154116_594806_3943.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "LOW": 18
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.555,
+          "minimum": 7.55,
+          "maximum": 13.04
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1752.0,
+          "minimum": 1587.0,
+          "maximum": 1752.0
+        },
+        "score": {
+          "count": 14,
+          "median": 2.87,
+          "minimum": 2.87,
+          "maximum": 12.2
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_154130_995903_3944.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 54.76,
+        "total_duration_seconds": 3.387,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1752
+      }
+    },
+    {
+      "pair_index": 0,
+      "trial_type": "static-default",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_154159_817020_3945.csv",
+      "workload_json": "frag_workload_20261126_154214_167095_3946.json",
+      "controller_cpu_seconds": 0.183,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.183,
+      "start_high_order_blocks": 1752,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_154159_817020_3945.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "LOW": 18
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.57,
+          "minimum": 7.56,
+          "maximum": 13.08
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1752.0,
+          "minimum": 1588.0,
+          "maximum": 1752.0
+        },
+        "score": {
+          "count": 14,
+          "median": 2.88,
+          "minimum": 2.87,
+          "maximum": 12.18
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_154214_167095_3946.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 45.73,
+        "total_duration_seconds": 3.364,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1752
+      }
+    },
+    {
+      "pair_index": 0,
+      "trial_type": "static-80",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_154243_072280_3954.csv",
+      "workload_json": "frag_workload_20261126_154257_468576_3955.json",
+      "controller_cpu_seconds": 0.2083,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.2083,
+      "start_high_order_blocks": 1752,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_154243_072280_3954.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "LOW": 18
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.54,
+          "minimum": 7.54,
+          "maximum": 13.07
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1752.0,
+          "minimum": 1588.0,
+          "maximum": 1752.0
+        },
+        "score": {
+          "count": 14,
+          "median": 2.88,
+          "minimum": 2.88,
+          "maximum": 12.17
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_154257_468576_3955.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 54.12,
+        "total_duration_seconds": 3.401,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1752
+      }
+    },
+    {
+      "pair_index": 0,
+      "trial_type": "adaptive",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_154326_406971_3956.csv",
+      "workload_json": "frag_workload_20261126_154340_916825_3957.json",
+      "controller_cpu_seconds": 0.2856,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.2856,
+      "start_high_order_blocks": 1752,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_154326_406971_3956.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "MEDIUM": 6,
+          "LOW": 12
+        },
+        "mode_changes": 1,
+        "kernel_writes": 1,
+        "blocked_missing_samples": 4,
+        "actuator_values_observed": [
+          10.0,
+          20.0
+        ],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.51,
+          "minimum": 7.49,
+          "maximum": 13.05
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1752.0,
+          "minimum": 1588.0,
+          "maximum": 1752.0
+        },
+        "score": {
+          "count": 14,
+          "median": 2.87,
+          "minimum": 2.87,
+          "maximum": 12.17
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_154340_916825_3957.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 60.4,
+        "total_duration_seconds": 3.549,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1752
+      }
+    },
+    {
+      "pair_index": 0,
+      "trial_type": "adaptive-v7",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v7_observe_20261126_154409_796002_3958.csv",
+      "workload_json": "frag_workload_20261126_154424_267193_3959.json",
+      "controller_cpu_seconds": 0.2461,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.2461,
+      "start_high_order_blocks": 1754,
+      "monitor_summary": {
+        "file": "controller_v7_observe_20261126_154409_796002_3958.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "MEDIUM": 8,
+          "LOW": 10
+        },
+        "mode_changes": 1,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 4,
+        "actuator_values_observed": [
+          20.0
+        ],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.525,
+          "minimum": 7.49,
+          "maximum": 13.04
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1754.0,
+          "minimum": 1589.0,
+          "maximum": 1754.0
+        },
+        "score": {
+          "count": 14,
+          "median": 2.87,
+          "minimum": 2.87,
+          "maximum": 12.18
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_154424_267193_3959.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 51.41,
+        "total_duration_seconds": 3.486,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1754
+      }
+    },
+    {
+      "pair_index": 1,
+      "trial_type": "static-default",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_154453_072746_3960.csv",
+      "workload_json": "frag_workload_20261126_154507_650271_3961.json",
+      "controller_cpu_seconds": 0.2402,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.2402,
+      "start_high_order_blocks": 1754,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_154453_072746_3960.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "LOW": 18
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.56,
+          "minimum": 7.52,
+          "maximum": 13.11
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1754.0,
+          "minimum": 1588.0,
+          "maximum": 1754.0
+        },
+        "score": {
+          "count": 14,
+          "median": 2.88,
+          "minimum": 2.87,
+          "maximum": 12.22
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_154507_650271_3961.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 52.68,
+        "total_duration_seconds": 3.548,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1754
+      }
+    },
+    {
+      "pair_index": 1,
+      "trial_type": "static-80",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_154536_353287_3962.csv",
+      "workload_json": "frag_workload_20261126_154550_759134_3963.json",
+      "controller_cpu_seconds": 0.1914,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1914,
+      "start_high_order_blocks": 1756,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_154536_353287_3962.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "LOW": 18
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.53,
+          "minimum": 7.52,
+          "maximum": 13.0
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1756.0,
+          "minimum": 1589.0,
+          "maximum": 1756.0
+        },
+        "score": {
+          "count": 14,
+          "median": 2.87,
+          "minimum": 2.86,
+          "maximum": 12.2
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_154550_759134_3963.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 37.96,
+        "total_duration_seconds": 3.399,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1756
+      }
+    },
+    {
+      "pair_index": 1,
+      "trial_type": "adaptive",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_154619_661955_3965.csv",
+      "workload_json": "frag_workload_20261126_154634_143821_3966.json",
+      "controller_cpu_seconds": 0.2754,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.2754,
+      "start_high_order_blocks": 1757,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_154619_661955_3965.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "MEDIUM": 6,
+          "LOW": 12
+        },
+        "mode_changes": 1,
+        "kernel_writes": 1,
+        "blocked_missing_samples": 4,
+        "actuator_values_observed": [
+          10.0,
+          20.0
+        ],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.56,
+          "minimum": 7.53,
+          "maximum": 13.06
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1754.5,
+          "minimum": 1589.0,
+          "maximum": 1757.0
+        },
+        "score": {
+          "count": 14,
+          "median": 2.975,
+          "minimum": 2.86,
+          "maximum": 12.23
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_154634_143821_3966.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 44.63,
+        "total_duration_seconds": 3.521,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1757
+      }
+    },
+    {
+      "pair_index": 1,
+      "trial_type": "adaptive-v7",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v7_observe_20261126_154702_941943_3967.csv",
+      "workload_json": "frag_workload_20261126_154717_394398_3968.json",
+      "controller_cpu_seconds": 0.1961,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1961,
+      "start_high_order_blocks": 1756,
+      "monitor_summary": {
+        "file": "controller_v7_observe_20261126_154702_941943_3967.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "MEDIUM": 8,
+          "LOW": 10
+        },
+        "mode_changes": 1,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 4,
+        "actuator_values_observed": [
+          20.0
+        ],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.52,
+          "minimum": 7.52,
+          "maximum": 13.0
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1756.0,
+          "minimum": 1589.0,
+          "maximum": 1756.0
+        },
+        "score": {
+          "count": 14,
+          "median": 2.88,
+          "minimum": 2.88,
+          "maximum": 12.21
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_154717_394398_3968.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 38.56,
+        "total_duration_seconds": 3.438,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1756
+      }
+    },
+    {
+      "pair_index": 1,
+      "trial_type": "static-0",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_154746_213657_3969.csv",
+      "workload_json": "frag_workload_20261126_154800_619860_3970.json",
+      "controller_cpu_seconds": 0.2059,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.2059,
+      "start_high_order_blocks": 1757,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_154746_213657_3969.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "LOW": 18
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.53,
+          "minimum": 7.51,
+          "maximum": 12.98
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1713.0,
+          "minimum": 1589.0,
+          "maximum": 1757.0
+        },
+        "score": {
+          "count": 14,
+          "median": 4.19,
+          "minimum": 2.88,
+          "maximum": 12.22
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_154800_619860_3970.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 39.9,
+        "total_duration_seconds": 3.404,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1757
+      }
+    },
+    {
+      "pair_index": 2,
+      "trial_type": "static-80",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_154830_759368_3971.csv",
+      "workload_json": "frag_workload_20261126_154845_191518_3972.json",
+      "controller_cpu_seconds": 0.2315,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.2315,
+      "start_high_order_blocks": 1745,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_154830_759368_3971.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "LOW": 18
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.51,
+          "minimum": 7.5,
+          "maximum": 12.98
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1745.0,
+          "minimum": 1588.0,
+          "maximum": 1745.0
+        },
+        "score": {
+          "count": 14,
+          "median": 3.12,
+          "minimum": 3.12,
+          "maximum": 12.03
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_154845_191518_3972.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 40.85,
+        "total_duration_seconds": 3.449,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1745
+      }
+    },
+    {
+      "pair_index": 2,
+      "trial_type": "adaptive",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_154913_979396_3973.csv",
+      "workload_json": "frag_workload_20261126_154928_439895_3974.json",
+      "controller_cpu_seconds": 0.1863,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1863,
+      "start_high_order_blocks": 1745,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_154913_979396_3973.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "MEDIUM": 6,
+          "LOW": 12
+        },
+        "mode_changes": 1,
+        "kernel_writes": 1,
+        "blocked_missing_samples": 4,
+        "actuator_values_observed": [
+          10.0,
+          20.0
+        ],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.5,
+          "minimum": 7.47,
+          "maximum": 13.01
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1745.0,
+          "minimum": 1589.0,
+          "maximum": 1745.0
+        },
+        "score": {
+          "count": 14,
+          "median": 3.12,
+          "minimum": 3.12,
+          "maximum": 12.01
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_154928_439895_3974.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 51.8,
+        "total_duration_seconds": 3.449,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1745
+      }
+    },
+    {
+      "pair_index": 2,
+      "trial_type": "adaptive-v7",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v7_observe_20261126_154957_262258_3975.csv",
+      "workload_json": "frag_workload_20261126_155011_730527_3976.json",
+      "controller_cpu_seconds": 0.2267,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.2267,
+      "start_high_order_blocks": 1745,
+      "monitor_summary": {
+        "file": "controller_v7_observe_20261126_154957_262258_3975.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "MEDIUM": 8,
+          "LOW": 10
+        },
+        "mode_changes": 1,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 4,
+        "actuator_values_observed": [
+          20.0
+        ],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.5,
+          "minimum": 7.5,
+          "maximum": 13.01
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1745.0,
+          "minimum": 1589.0,
+          "maximum": 1745.0
+        },
+        "score": {
+          "count": 14,
+          "median": 3.13,
+          "minimum": 3.13,
+          "maximum": 12.01
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_155011_730527_3976.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 50.67,
+        "total_duration_seconds": 3.46,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1745
+      }
+    },
+    {
+      "pair_index": 2,
+      "trial_type": "static-0",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_155040_507264_3977.csv",
+      "workload_json": "frag_workload_20261126_155054_924344_3978.json",
+      "controller_cpu_seconds": 0.2001,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.2001,
+      "start_high_order_blocks": 1747,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_155040_507264_3977.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "LOW": 18
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.52,
+          "minimum": 7.51,
+          "maximum": 13.05
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1747.0,
+          "minimum": 1589.0,
+          "maximum": 1747.0
+        },
+        "score": {
+          "count": 14,
+          "median": 3.125,
+          "minimum": 3.12,
+          "maximum": 12.05
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_155054_924344_3978.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 39.48,
+        "total_duration_seconds": 3.403,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1747
+      }
+    },
+    {
+      "pair_index": 2,
+      "trial_type": "static-default",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_155123_783089_3979.csv",
+      "workload_json": "frag_workload_20261126_155138_212462_3980.json",
+      "controller_cpu_seconds": 0.1869,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1869,
+      "start_high_order_blocks": 1747,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_155123_783089_3979.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "LOW": 18
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.545,
+          "minimum": 7.5,
+          "maximum": 13.04
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1747.0,
+          "minimum": 1588.0,
+          "maximum": 1747.0
+        },
+        "score": {
+          "count": 14,
+          "median": 3.12,
+          "minimum": 3.12,
+          "maximum": 12.08
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_155138_212462_3980.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 42.05,
+        "total_duration_seconds": 3.399,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1747
+      }
+    },
+    {
+      "pair_index": 3,
+      "trial_type": "adaptive",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_155207_043092_3981.csv",
+      "workload_json": "frag_workload_20261126_155221_508404_3982.json",
+      "controller_cpu_seconds": 0.1542,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1542,
+      "start_high_order_blocks": 1750,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_155207_043092_3981.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "MEDIUM": 6,
+          "LOW": 12
+        },
+        "mode_changes": 1,
+        "kernel_writes": 1,
+        "blocked_missing_samples": 4,
+        "actuator_values_observed": [
+          10.0,
+          20.0
+        ],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.5,
+          "minimum": 7.49,
+          "maximum": 13.03
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1750.0,
+          "minimum": 1589.0,
+          "maximum": 1750.0
+        },
+        "score": {
+          "count": 14,
+          "median": 3.11,
+          "minimum": 3.11,
+          "maximum": 12.1
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_155221_508404_3982.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 41.02,
+        "total_duration_seconds": 3.471,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1750
+      }
+    },
+    {
+      "pair_index": 3,
+      "trial_type": "adaptive-v7",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v7_observe_20261126_155250_301411_3983.csv",
+      "workload_json": "frag_workload_20261126_155304_875996_3984.json",
+      "controller_cpu_seconds": 0.2383,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.2383,
+      "start_high_order_blocks": 1752,
+      "monitor_summary": {
+        "file": "controller_v7_observe_20261126_155250_301411_3983.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "MEDIUM": 8,
+          "LOW": 10
+        },
+        "mode_changes": 1,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 4,
+        "actuator_values_observed": [
+          20.0
+        ],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.51,
+          "minimum": 7.51,
+          "maximum": 12.95
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1692.0,
+          "minimum": 1589.0,
+          "maximum": 1752.0
+        },
+        "score": {
+          "count": 14,
+          "median": 4.7,
+          "minimum": 3.1,
+          "maximum": 12.12
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_155304_875996_3984.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 62.68,
+        "total_duration_seconds": 3.581,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1752
+      }
+    },
+    {
+      "pair_index": 3,
+      "trial_type": "static-0",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_155333_596733_3985.csv",
+      "workload_json": "frag_workload_20261126_155348_167608_3986.json",
+      "controller_cpu_seconds": 0.2261,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.2261,
+      "start_high_order_blocks": 1757,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_155333_596733_3985.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "LOW": 18
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.5,
+          "minimum": 7.48,
+          "maximum": 13.0
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1757.0,
+          "minimum": 1589.0,
+          "maximum": 1757.0
+        },
+        "score": {
+          "count": 14,
+          "median": 3.06,
+          "minimum": 3.06,
+          "maximum": 12.22
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_155348_167608_3986.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 61.28,
+        "total_duration_seconds": 3.581,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1757
+      }
+    },
+    {
+      "pair_index": 3,
+      "trial_type": "static-default",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_155416_853537_3987.csv",
+      "workload_json": "frag_workload_20261126_155431_481881_3988.json",
+      "controller_cpu_seconds": 0.2012,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.2012,
+      "start_high_order_blocks": 1758,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_155416_853537_3987.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "LOW": 18
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.47,
+          "minimum": 7.46,
+          "maximum": 12.98
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1758.0,
+          "minimum": 1589.0,
+          "maximum": 1758.0
+        },
+        "score": {
+          "count": 14,
+          "median": 3.02,
+          "minimum": 3.02,
+          "maximum": 12.24
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_155431_481881_3988.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 100.01,
+        "total_duration_seconds": 3.601,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1758
+      }
+    },
+    {
+      "pair_index": 3,
+      "trial_type": "static-80",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_155500_172815_3989.csv",
+      "workload_json": "frag_workload_20261126_155514_755172_3990.json",
+      "controller_cpu_seconds": 0.2389,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.2389,
+      "start_high_order_blocks": 1758,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_155500_172815_3989.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "LOW": 18
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.5,
+          "minimum": 7.47,
+          "maximum": 12.93
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1758.0,
+          "minimum": 1589.0,
+          "maximum": 1758.0
+        },
+        "score": {
+          "count": 14,
+          "median": 3.02,
+          "minimum": 3.02,
+          "maximum": 12.23
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_155514_755172_3990.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 95.82,
+        "total_duration_seconds": 3.614,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1758
+      }
+    },
+    {
+      "pair_index": 4,
+      "trial_type": "adaptive-v7",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v7_observe_20261126_155543_438078_3993.csv",
+      "workload_json": "frag_workload_20261126_155558_016447_3994.json",
+      "controller_cpu_seconds": 0.1952,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1952,
+      "start_high_order_blocks": 1760,
+      "monitor_summary": {
+        "file": "controller_v7_observe_20261126_155543_438078_3993.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "MEDIUM": 8,
+          "LOW": 10
+        },
+        "mode_changes": 1,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 4,
+        "actuator_values_observed": [
+          20.0
+        ],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.52,
+          "minimum": 7.52,
+          "maximum": 13.06
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1760.0,
+          "minimum": 1589.0,
+          "maximum": 1760.0
+        },
+        "score": {
+          "count": 14,
+          "median": 3.02,
+          "minimum": 3.01,
+          "maximum": 12.29
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_155558_016447_3994.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 46.86,
+        "total_duration_seconds": 3.56,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1760
+      }
+    },
+    {
+      "pair_index": 4,
+      "trial_type": "static-0",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_155626_716132_3995.csv",
+      "workload_json": "frag_workload_20261126_155641_276021_3996.json",
+      "controller_cpu_seconds": 0.2205,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.2205,
+      "start_high_order_blocks": 1760,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_155626_716132_3995.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "LOW": 18
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.55,
+          "minimum": 7.54,
+          "maximum": 13.04
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1760.0,
+          "minimum": 1588.0,
+          "maximum": 1760.0
+        },
+        "score": {
+          "count": 14,
+          "median": 3.03,
+          "minimum": 3.02,
+          "maximum": 12.31
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_155641_276021_3996.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 73.41,
+        "total_duration_seconds": 3.572,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1760
+      }
+    },
+    {
+      "pair_index": 4,
+      "trial_type": "static-default",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_155710_012811_4024.csv",
+      "workload_json": "frag_workload_20261126_155724_607136_4025.json",
+      "controller_cpu_seconds": 0.2547,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.2547,
+      "start_high_order_blocks": 1760,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_155710_012811_4024.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "LOW": 18
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.64,
+          "minimum": 7.63,
+          "maximum": 13.08
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1760.0,
+          "minimum": 1587.0,
+          "maximum": 1760.0
+        },
+        "score": {
+          "count": 14,
+          "median": 3.05,
+          "minimum": 3.05,
+          "maximum": 12.35
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_155724_607136_4025.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 60.21,
+        "total_duration_seconds": 3.633,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1760
+      }
+    },
+    {
+      "pair_index": 4,
+      "trial_type": "static-80",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_155753_317979_4030.csv",
+      "workload_json": "frag_workload_20261126_155808_013220_4031.json",
+      "controller_cpu_seconds": 0.2677,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.2677,
+      "start_high_order_blocks": 1760,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_155753_317979_4030.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "LOW": 18
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.67,
+          "minimum": 7.63,
+          "maximum": 13.14
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1760.0,
+          "minimum": 1587.0,
+          "maximum": 1760.0
+        },
+        "score": {
+          "count": 14,
+          "median": 3.065,
+          "minimum": 3.05,
+          "maximum": 12.36
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_155808_013220_4031.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 65.88,
+        "total_duration_seconds": 3.733,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1760
+      }
+    },
+    {
+      "pair_index": 4,
+      "trial_type": "adaptive",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_155836_639280_4032.csv",
+      "workload_json": "frag_workload_20261126_155851_123980_4033.json",
+      "controller_cpu_seconds": 0.231,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.231,
+      "start_high_order_blocks": 1760,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_155836_639280_4032.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "MEDIUM": 6,
+          "LOW": 12
+        },
+        "mode_changes": 1,
+        "kernel_writes": 1,
+        "blocked_missing_samples": 4,
+        "actuator_values_observed": [
+          10.0,
+          20.0
+        ],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.65,
+          "minimum": 7.63,
+          "maximum": 13.24
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1759.0,
+          "minimum": 1587.0,
+          "maximum": 1760.0
+        },
+        "score": {
+          "count": 14,
+          "median": 3.6,
+          "minimum": 3.05,
+          "maximum": 12.38
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_155851_123980_4033.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 111.47,
+        "total_duration_seconds": 3.557,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1760
+      }
+    },
+    {
+      "pair_index": 5,
+      "trial_type": "static-0",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_155919_899869_4034.csv",
+      "workload_json": "frag_workload_20261126_155934_556428_4035.json",
+      "controller_cpu_seconds": 0.2267,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.2267,
+      "start_high_order_blocks": 1760,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_155919_899869_4034.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "LOW": 18
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.675,
+          "minimum": 7.65,
+          "maximum": 13.2
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1760.0,
+          "minimum": 1586.0,
+          "maximum": 1760.0
+        },
+        "score": {
+          "count": 14,
+          "median": 3.06,
+          "minimum": 3.06,
+          "maximum": 12.4
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_155934_556428_4035.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 65.79,
+        "total_duration_seconds": 3.659,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1760
+      }
+    },
+    {
+      "pair_index": 5,
+      "trial_type": "static-default",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_160003_213590_4036.csv",
+      "workload_json": "frag_workload_20261126_160017_831653_4037.json",
+      "controller_cpu_seconds": 0.2472,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.2472,
+      "start_high_order_blocks": 1760,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_160003_213590_4036.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "LOW": 18
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.6,
+          "minimum": 7.6,
+          "maximum": 13.05
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1760.0,
+          "minimum": 1587.0,
+          "maximum": 1760.0
+        },
+        "score": {
+          "count": 14,
+          "median": 3.05,
+          "minimum": 3.05,
+          "maximum": 12.34
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_160017_831653_4037.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 64.25,
+        "total_duration_seconds": 3.616,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1760
+      }
+    },
+    {
+      "pair_index": 5,
+      "trial_type": "static-80",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_160046_440637_4038.csv",
+      "workload_json": "frag_workload_20261126_160100_883592_4039.json",
+      "controller_cpu_seconds": 0.1765,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1765,
+      "start_high_order_blocks": 1761,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_160046_440637_4038.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "LOW": 18
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.61,
+          "minimum": 7.6,
+          "maximum": 13.07
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1761.0,
+          "minimum": 1587.0,
+          "maximum": 1761.0
+        },
+        "score": {
+          "count": 14,
+          "median": 3.05,
+          "minimum": 3.05,
+          "maximum": 12.36
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_160100_883592_4039.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 59.45,
+        "total_duration_seconds": 3.441,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1761
+      }
+    },
+    {
+      "pair_index": 5,
+      "trial_type": "adaptive",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_160129_669148_4040.csv",
+      "workload_json": "frag_workload_20261126_160144_321901_4041.json",
+      "controller_cpu_seconds": 0.2082,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.2082,
+      "start_high_order_blocks": 1761,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_160129_669148_4040.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "MEDIUM": 6,
+          "LOW": 12
+        },
+        "mode_changes": 1,
+        "kernel_writes": 1,
+        "blocked_missing_samples": 4,
+        "actuator_values_observed": [
+          10.0,
+          20.0
+        ],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.67,
+          "minimum": 7.64,
+          "maximum": 13.12
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1760.5,
+          "minimum": 1587.0,
+          "maximum": 1761.0
+        },
+        "score": {
+          "count": 14,
+          "median": 3.105,
+          "minimum": 3.06,
+          "maximum": 12.37
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_160144_321901_4041.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 74.81,
+        "total_duration_seconds": 3.634,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1761
+      }
+    },
+    {
+      "pair_index": 5,
+      "trial_type": "adaptive-v7",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v7_observe_20261126_160212_970144_4043.csv",
+      "workload_json": "frag_workload_20261126_160227_735265_4044.json",
+      "controller_cpu_seconds": 0.2934,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.2934,
+      "start_high_order_blocks": 1761,
+      "monitor_summary": {
+        "file": "controller_v7_observe_20261126_160212_970144_4043.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "MEDIUM": 8,
+          "LOW": 10
+        },
+        "mode_changes": 1,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 4,
+        "actuator_values_observed": [
+          20.0
+        ],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.61,
+          "minimum": 7.59,
+          "maximum": 13.13
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1761.0,
+          "minimum": 1587.0,
+          "maximum": 1761.0
+        },
+        "score": {
+          "count": 14,
+          "median": 3.06,
+          "minimum": 3.06,
+          "maximum": 12.38
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_160227_735265_4044.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 77.15,
+        "total_duration_seconds": 3.859,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1761
+      }
+    },
+    {
+      "pair_index": 6,
+      "trial_type": "static-default",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_160256_241872_4045.csv",
+      "workload_json": "frag_workload_20261126_160310_725838_4046.json",
+      "controller_cpu_seconds": 0.1984,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1984,
+      "start_high_order_blocks": 1762,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_160256_241872_4045.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "LOW": 18
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.57,
+          "minimum": 7.56,
+          "maximum": 13.09
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1762.0,
+          "minimum": 1588.0,
+          "maximum": 1762.0
+        },
+        "score": {
+          "count": 14,
+          "median": 3.03,
+          "minimum": 3.03,
+          "maximum": 12.36
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_160310_725838_4046.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 36.66,
+        "total_duration_seconds": 3.456,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1762
+      }
+    },
+    {
+      "pair_index": 6,
+      "trial_type": "static-80",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_160339_465867_4049.csv",
+      "workload_json": "frag_workload_20261126_160353_977649_4050.json",
+      "controller_cpu_seconds": 0.1448,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1448,
+      "start_high_order_blocks": 1763,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_160339_465867_4049.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "LOW": 18
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.58,
+          "minimum": 7.57,
+          "maximum": 13.1
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1763.0,
+          "minimum": 1588.0,
+          "maximum": 1763.0
+        },
+        "score": {
+          "count": 14,
+          "median": 3.03,
+          "minimum": 3.02,
+          "maximum": 12.38
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_160353_977649_4050.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 46.25,
+        "total_duration_seconds": 3.445,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1763
+      }
+    },
+    {
+      "pair_index": 6,
+      "trial_type": "adaptive",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_160422_695244_4051.csv",
+      "workload_json": "frag_workload_20261126_160437_304628_4052.json",
+      "controller_cpu_seconds": 0.2138,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.2138,
+      "start_high_order_blocks": 1763,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_160422_695244_4051.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "MEDIUM": 6,
+          "LOW": 12
+        },
+        "mode_changes": 1,
+        "kernel_writes": 1,
+        "blocked_missing_samples": 4,
+        "actuator_values_observed": [
+          10.0,
+          20.0
+        ],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.57,
+          "minimum": 7.56,
+          "maximum": 13.11
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1763.0,
+          "minimum": 1587.0,
+          "maximum": 1763.0
+        },
+        "score": {
+          "count": 14,
+          "median": 3.03,
+          "minimum": 3.03,
+          "maximum": 12.41
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_160437_304628_4052.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 56.87,
+        "total_duration_seconds": 3.597,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1763
+      }
+    },
+    {
+      "pair_index": 6,
+      "trial_type": "adaptive-v7",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v7_observe_20261126_160505_902249_4053.csv",
+      "workload_json": "frag_workload_20261126_160520_716314_4054.json",
+      "controller_cpu_seconds": 0.1735,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1735,
+      "start_high_order_blocks": 1764,
+      "monitor_summary": {
+        "file": "controller_v7_observe_20261126_160505_902249_4053.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "MEDIUM": 8,
+          "LOW": 10
+        },
+        "mode_changes": 1,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 4,
+        "actuator_values_observed": [
+          20.0
+        ],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.58,
+          "minimum": 7.54,
+          "maximum": 13.1
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1762.0,
+          "minimum": 1587.0,
+          "maximum": 1764.0
+        },
+        "score": {
+          "count": 14,
+          "median": 3.085,
+          "minimum": 3.0,
+          "maximum": 12.42
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_160520_716314_4054.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 98.16,
+        "total_duration_seconds": 3.759,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1764
+      }
+    },
+    {
+      "pair_index": 6,
+      "trial_type": "static-0",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_160549_117416_4055.csv",
+      "workload_json": "frag_workload_20261126_160603_577816_4056.json",
+      "controller_cpu_seconds": 0.2098,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.2098,
+      "start_high_order_blocks": 1766,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_160549_117416_4055.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "LOW": 18
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.62,
+          "minimum": 7.59,
+          "maximum": 13.08
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1764.5,
+          "minimum": 1588.0,
+          "maximum": 1766.0
+        },
+        "score": {
+          "count": 14,
+          "median": 3.1,
+          "minimum": 3.01,
+          "maximum": 12.43
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_160603_577816_4056.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 82.29,
+        "total_duration_seconds": 3.465,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1766
+      }
+    },
+    {
+      "pair_index": 7,
+      "trial_type": "static-80",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_160632_503323_4057.csv",
+      "workload_json": "frag_workload_20261126_160647_087847_4058.json",
+      "controller_cpu_seconds": 0.1823,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1823,
+      "start_high_order_blocks": 1767,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_160632_503323_4057.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "LOW": 18
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.58,
+          "minimum": 7.57,
+          "maximum": 13.04
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1767.0,
+          "minimum": 1587.0,
+          "maximum": 1767.0
+        },
+        "score": {
+          "count": 14,
+          "median": 3.01,
+          "minimum": 3.01,
+          "maximum": 12.47
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_160647_087847_4058.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 72.56,
+        "total_duration_seconds": 3.591,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1767
+      }
+    },
+    {
+      "pair_index": 7,
+      "trial_type": "adaptive",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_160715_700353_4060.csv",
+      "workload_json": "frag_workload_20261126_160730_205823_4061.json",
+      "controller_cpu_seconds": 0.1704,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1704,
+      "start_high_order_blocks": 1767,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_160715_700353_4060.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "MEDIUM": 6,
+          "LOW": 12
+        },
+        "mode_changes": 1,
+        "kernel_writes": 1,
+        "blocked_missing_samples": 4,
+        "actuator_values_observed": [
+          10.0,
+          20.0
+        ],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.59,
+          "minimum": 7.56,
+          "maximum": 13.11
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1767.0,
+          "minimum": 1587.0,
+          "maximum": 1767.0
+        },
+        "score": {
+          "count": 14,
+          "median": 3.01,
+          "minimum": 3.01,
+          "maximum": 12.48
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_160730_205823_4061.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 38.04,
+        "total_duration_seconds": 3.478,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1767
+      }
+    },
+    {
+      "pair_index": 7,
+      "trial_type": "adaptive-v7",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v7_observe_20261126_160759_007943_4062.csv",
+      "workload_json": "frag_workload_20261126_160813_533716_4066.json",
+      "controller_cpu_seconds": 0.2184,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.2184,
+      "start_high_order_blocks": 1768,
+      "monitor_summary": {
+        "file": "controller_v7_observe_20261126_160759_007943_4062.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "MEDIUM": 8,
+          "LOW": 10
+        },
+        "mode_changes": 1,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 4,
+        "actuator_values_observed": [
+          20.0
+        ],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.53,
+          "minimum": 7.52,
+          "maximum": 13.06
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1768.0,
+          "minimum": 1588.0,
+          "maximum": 1768.0
+        },
+        "score": {
+          "count": 14,
+          "median": 3.0,
+          "minimum": 3.0,
+          "maximum": 12.46
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_160813_533716_4066.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 39.13,
+        "total_duration_seconds": 3.562,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1768
+      }
+    },
+    {
+      "pair_index": 7,
+      "trial_type": "static-0",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_160842_235706_4067.csv",
+      "workload_json": "frag_workload_20261126_160856_742488_4068.json",
+      "controller_cpu_seconds": 0.1946,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1946,
+      "start_high_order_blocks": 1769,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_160842_235706_4067.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "LOW": 18
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.52,
+          "minimum": 7.52,
+          "maximum": 12.99
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1769.0,
+          "minimum": 1588.0,
+          "maximum": 1769.0
+        },
+        "score": {
+          "count": 14,
+          "median": 2.99,
+          "minimum": 2.98,
+          "maximum": 12.46
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_160856_742488_4068.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 52.46,
+        "total_duration_seconds": 3.492,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1769
+      }
+    },
+    {
+      "pair_index": 7,
+      "trial_type": "static-default",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_160925_506033_4069.csv",
+      "workload_json": "frag_workload_20261126_160940_030575_4070.json",
+      "controller_cpu_seconds": 0.1589,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1589,
+      "start_high_order_blocks": 1770,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_160925_506033_4069.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "LOW": 18
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.51,
+          "minimum": 7.5,
+          "maximum": 13.01
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1770.0,
+          "minimum": 1588.0,
+          "maximum": 1770.0
+        },
+        "score": {
+          "count": 14,
+          "median": 2.98,
+          "minimum": 2.98,
+          "maximum": 12.48
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_160940_030575_4070.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 81.57,
+        "total_duration_seconds": 3.509,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1770
+      }
+    }
+  ],
+  "comparison": {
+    "initial_compaction_proactiveness": 20,
+    "kernel_release": "6.18.58.1-microsoft-standard-WSL2",
+    "by_arm": {
+      "static-0": {
+        "trial_count": 8,
+        "thp_success_rate": {
+          "count": 8,
+          "median": 1.0,
+          "minimum": 1.0,
+          "maximum": 1.0
+        },
+        "latency_ms": {
+          "count": 8,
+          "median": 58.02,
+          "minimum": 39.48,
+          "maximum": 82.29
+        },
+        "total_compact_stalls": 0,
+        "total_thp_fallbacks": 0,
+        "compaction_cpu_seconds": {
+          "count": 8,
+          "median": 0.208,
+          "minimum": 0.195,
+          "maximum": 0.227
+        },
+        "total_mode_changes": 0,
+        "total_kernel_writes": 0
+      },
+      "static-default": {
+        "trial_count": 8,
+        "thp_success_rate": {
+          "count": 8,
+          "median": 1.0,
+          "minimum": 1.0,
+          "maximum": 1.0
+        },
+        "latency_ms": {
+          "count": 8,
+          "median": 56.445,
+          "minimum": 36.66,
+          "maximum": 100.01
+        },
+        "total_compact_stalls": 0,
+        "total_thp_fallbacks": 0,
+        "compaction_cpu_seconds": {
+          "count": 8,
+          "median": 0.2,
+          "minimum": 0.159,
+          "maximum": 0.255
+        },
+        "total_mode_changes": 0,
+        "total_kernel_writes": 0
+      },
+      "static-80": {
+        "trial_count": 8,
+        "thp_success_rate": {
+          "count": 8,
+          "median": 1.0,
+          "minimum": 1.0,
+          "maximum": 1.0
+        },
+        "latency_ms": {
+          "count": 8,
+          "median": 56.785,
+          "minimum": 37.96,
+          "maximum": 95.82
+        },
+        "total_compact_stalls": 0,
+        "total_thp_fallbacks": 0,
+        "compaction_cpu_seconds": {
+          "count": 8,
+          "median": 0.2,
+          "minimum": 0.145,
+          "maximum": 0.268
+        },
+        "total_mode_changes": 0,
+        "total_kernel_writes": 0
+      },
+      "adaptive": {
+        "trial_count": 8,
+        "thp_success_rate": {
+          "count": 8,
+          "median": 1.0,
+          "minimum": 1.0,
+          "maximum": 1.0
+        },
+        "latency_ms": {
+          "count": 8,
+          "median": 54.335,
+          "minimum": 38.04,
+          "maximum": 111.47
+        },
+        "total_compact_stalls": 0,
+        "total_thp_fallbacks": 0,
+        "compaction_cpu_seconds": {
+          "count": 8,
+          "median": 0.211,
+          "minimum": 0.154,
+          "maximum": 0.286
+        },
+        "total_mode_changes": 8,
+        "total_kernel_writes": 8
+      },
+      "adaptive-v7": {
+        "trial_count": 8,
+        "thp_success_rate": {
+          "count": 8,
+          "median": 1.0,
+          "minimum": 1.0,
+          "maximum": 1.0
+        },
+        "latency_ms": {
+          "count": 8,
+          "median": 51.04,
+          "minimum": 38.56,
+          "maximum": 98.16
+        },
+        "total_compact_stalls": 0,
+        "total_thp_fallbacks": 0,
+        "compaction_cpu_seconds": {
+          "count": 8,
+          "median": 0.223,
+          "minimum": 0.173,
+          "maximum": 0.293
+        },
+        "total_mode_changes": 8,
+        "total_kernel_writes": 0
+      }
+    },
+    "blocked_adaptive_trials": 0,
+    "warnings": [],
+    "workload_failures": [],
+    "paired_tests": [
+      {
+        "arm": "static-0",
+        "baseline": "static-default",
+        "metric": "latency_ms",
+        "n_pairs": 8,
+        "n_nonzero": 8,
+        "skipped_pairs": 0,
+        "p_value": 0.945312,
+        "significant_at_0_05": false,
+        "median_diff": -0.515,
+        "ci_95_low": -29.11,
+        "ci_95_high": 13.2,
+        "rank_biserial": -0.0556,
+        "p_adjusted_holm": 1.0,
+        "significant_holm_0_05": false
+      },
+      {
+        "arm": "static-0",
+        "baseline": "static-default",
+        "metric": "thp_success_rate",
+        "n_pairs": 8,
+        "n_nonzero": 0,
+        "skipped_pairs": 0,
+        "p_value": 1.0,
+        "significant_at_0_05": false,
+        "median_diff": 0.0,
+        "ci_95_low": 0.0,
+        "ci_95_high": 0.0,
+        "rank_biserial": 0.0,
+        "p_adjusted_holm": 1.0,
+        "significant_holm_0_05": false
+      },
+      {
+        "arm": "static-0",
+        "baseline": "static-default",
+        "metric": "compaction_cpu_seconds",
+        "n_pairs": 8,
+        "n_nonzero": 8,
+        "skipped_pairs": 0,
+        "p_value": 0.945312,
+        "significant_at_0_05": false,
+        "median_diff": 0.012,
+        "ci_95_low": -0.0342,
+        "ci_95_high": 0.0249,
+        "rank_biserial": 0.0556,
+        "p_adjusted_holm": 1.0,
+        "significant_holm_0_05": false
+      },
+      {
+        "arm": "static-80",
+        "baseline": "static-default",
+        "metric": "latency_ms",
+        "n_pairs": 8,
+        "n_nonzero": 8,
+        "skipped_pairs": 0,
+        "p_value": 0.84375,
+        "significant_at_0_05": false,
+        "median_diff": -2.695,
+        "ci_95_low": -9.01,
+        "ci_95_high": 8.39,
+        "rank_biserial": -0.1111,
+        "p_adjusted_holm": 1.0,
+        "significant_holm_0_05": false
+      },
+      {
+        "arm": "static-80",
+        "baseline": "static-default",
+        "metric": "thp_success_rate",
+        "n_pairs": 8,
+        "n_nonzero": 0,
+        "skipped_pairs": 0,
+        "p_value": 1.0,
+        "significant_at_0_05": false,
+        "median_diff": 0.0,
+        "ci_95_low": 0.0,
+        "ci_95_high": 0.0,
+        "rank_biserial": 0.0,
+        "p_adjusted_holm": 1.0,
+        "significant_holm_0_05": false
+      },
+      {
+        "arm": "static-80",
+        "baseline": "static-default",
+        "metric": "compaction_cpu_seconds",
+        "n_pairs": 8,
+        "n_nonzero": 8,
+        "skipped_pairs": 0,
+        "p_value": 0.742188,
+        "significant_at_0_05": false,
+        "median_diff": 0.0182,
+        "ci_95_low": -0.0536,
+        "ci_95_high": 0.035,
+        "rank_biserial": -0.1667,
+        "p_adjusted_holm": 1.0,
+        "significant_holm_0_05": false
+      },
+      {
+        "arm": "adaptive",
+        "baseline": "static-default",
+        "metric": "latency_ms",
+        "n_pairs": 8,
+        "n_nonzero": 8,
+        "skipped_pairs": 0,
+        "p_value": 0.742188,
+        "significant_at_0_05": false,
+        "median_diff": 10.155,
+        "ci_95_low": -43.53,
+        "ci_95_high": 20.21,
+        "rank_biserial": 0.1667,
+        "p_adjusted_holm": 1.0,
+        "significant_holm_0_05": false
+      },
+      {
+        "arm": "adaptive",
+        "baseline": "static-default",
+        "metric": "thp_success_rate",
+        "n_pairs": 8,
+        "n_nonzero": 0,
+        "skipped_pairs": 0,
+        "p_value": 1.0,
+        "significant_at_0_05": false,
+        "median_diff": 0.0,
+        "ci_95_low": 0.0,
+        "ci_95_high": 0.0,
+        "rank_biserial": 0.0,
+        "p_adjusted_holm": 1.0,
+        "significant_holm_0_05": false
+      },
+      {
+        "arm": "adaptive",
+        "baseline": "static-default",
+        "metric": "compaction_cpu_seconds",
+        "n_pairs": 8,
+        "n_nonzero": 8,
+        "skipped_pairs": 0,
+        "p_value": 1.0,
+        "significant_at_0_05": false,
+        "median_diff": 0.0054,
+        "ci_95_low": -0.039,
+        "ci_95_high": 0.0352,
+        "rank_biserial": 0.0,
+        "p_adjusted_holm": 1.0,
+        "significant_holm_0_05": false
+      },
+      {
+        "arm": "adaptive-v7",
+        "baseline": "static-default",
+        "metric": "latency_ms",
+        "n_pairs": 8,
+        "n_nonzero": 8,
+        "skipped_pairs": 0,
+        "p_value": 0.640625,
+        "significant_at_0_05": false,
+        "median_diff": -3.835,
+        "ci_95_low": -37.33,
+        "ci_95_high": 12.9,
+        "rank_biserial": -0.2222,
+        "p_adjusted_holm": 1.0,
+        "significant_holm_0_05": false
+      },
+      {
+        "arm": "adaptive-v7",
+        "baseline": "static-default",
+        "metric": "thp_success_rate",
+        "n_pairs": 8,
+        "n_nonzero": 0,
+        "skipped_pairs": 0,
+        "p_value": 1.0,
+        "significant_at_0_05": false,
+        "median_diff": 0.0,
+        "ci_95_low": 0.0,
+        "ci_95_high": 0.0,
+        "rank_biserial": 0.0,
+        "p_adjusted_holm": 1.0,
+        "significant_holm_0_05": false
+      },
+      {
+        "arm": "adaptive-v7",
+        "baseline": "static-default",
+        "metric": "compaction_cpu_seconds",
+        "n_pairs": 8,
+        "n_nonzero": 8,
+        "skipped_pairs": 0,
+        "p_value": 0.382812,
+        "significant_at_0_05": false,
+        "median_diff": 0.0385,
+        "ci_95_low": -0.0441,
+        "ci_95_high": 0.0528,
+        "rank_biserial": 0.3889,
+        "p_adjusted_holm": 1.0,
+        "significant_holm_0_05": false
+      }
+    ],
+    "wilcoxon_by_arm": {
+      "adaptive": {
+        "latency_ms": {
+          "test": "wilcoxon_signed_rank",
+          "n_nonzero": 8,
+          "w_stat": 15.0,
+          "p_value": 0.742188,
+          "rank_biserial": 0.1667,
+          "median_diff": 10.155,
+          "ci_95_low": -43.53,
+          "ci_95_high": 20.21,
+          "significant_at_0_05": false,
+          "note": "Difference is not statistically significant (p=0.742188, n=8, r_rb=0.1667; minimum n=6 needed for two-sided p<0.05).",
+          "skipped_pairs": 0
+        },
+        "thp_success_rate": {
+          "test": "wilcoxon_signed_rank",
+          "n_nonzero": 0,
+          "w_stat": null,
+          "p_value": 1.0,
+          "rank_biserial": 0.0,
+          "median_diff": 0.0,
+          "ci_95_low": 0.0,
+          "ci_95_high": 0.0,
+          "significant_at_0_05": false,
+          "note": "All paired differences are zero; difference is not statistically significant.",
+          "skipped_pairs": 0
+        },
+        "compaction_cpu_seconds": {
+          "test": "wilcoxon_signed_rank",
+          "n_nonzero": 8,
+          "w_stat": 18.0,
+          "p_value": 1.0,
+          "rank_biserial": 0.0,
+          "median_diff": 0.0054,
+          "ci_95_low": -0.039,
+          "ci_95_high": 0.0352,
+          "significant_at_0_05": false,
+          "note": "Difference is not statistically significant (p=1.0, n=8, r_rb=0.0; minimum n=6 needed for two-sided p<0.05).",
+          "skipped_pairs": 0
+        }
+      },
+      "adaptive-v7": {
+        "latency_ms": {
+          "test": "wilcoxon_signed_rank",
+          "n_nonzero": 8,
+          "w_stat": 14.0,
+          "p_value": 0.640625,
+          "rank_biserial": -0.2222,
+          "median_diff": -3.835,
+          "ci_95_low": -37.33,
+          "ci_95_high": 12.9,
+          "significant_at_0_05": false,
+          "note": "Difference is not statistically significant (p=0.640625, n=8, r_rb=-0.2222; minimum n=6 needed for two-sided p<0.05).",
+          "skipped_pairs": 0
+        },
+        "thp_success_rate": {
+          "test": "wilcoxon_signed_rank",
+          "n_nonzero": 0,
+          "w_stat": null,
+          "p_value": 1.0,
+          "rank_biserial": 0.0,
+          "median_diff": 0.0,
+          "ci_95_low": 0.0,
+          "ci_95_high": 0.0,
+          "significant_at_0_05": false,
+          "note": "All paired differences are zero; difference is not statistically significant.",
+          "skipped_pairs": 0
+        },
+        "compaction_cpu_seconds": {
+          "test": "wilcoxon_signed_rank",
+          "n_nonzero": 8,
+          "w_stat": 11.0,
+          "p_value": 0.382812,
+          "rank_biserial": 0.3889,
+          "median_diff": 0.0385,
+          "ci_95_low": -0.0441,
+          "ci_95_high": 0.0528,
+          "significant_at_0_05": false,
+          "note": "Difference is not statistically significant (p=0.382812, n=8, r_rb=0.3889; minimum n=6 needed for two-sided p<0.05).",
+          "skipped_pairs": 0
+        }
+      }
+    },
+    "wilcoxon_adaptive_vs_static_default": {
+      "latency_ms": {
+        "test": "wilcoxon_signed_rank",
+        "n_nonzero": 8,
+        "w_stat": 15.0,
+        "p_value": 0.742188,
+        "rank_biserial": 0.1667,
+        "median_diff": 10.155,
+        "ci_95_low": -43.53,
+        "ci_95_high": 20.21,
+        "significant_at_0_05": false,
+        "note": "Difference is not statistically significant (p=0.742188, n=8, r_rb=0.1667; minimum n=6 needed for two-sided p<0.05).",
+        "skipped_pairs": 0
+      },
+      "thp_success_rate": {
+        "test": "wilcoxon_signed_rank",
+        "n_nonzero": 0,
+        "w_stat": null,
+        "p_value": 1.0,
+        "rank_biserial": 0.0,
+        "median_diff": 0.0,
+        "ci_95_low": 0.0,
+        "ci_95_high": 0.0,
+        "significant_at_0_05": false,
+        "note": "All paired differences are zero; difference is not statistically significant.",
+        "skipped_pairs": 0
+      },
+      "compaction_cpu_seconds": {
+        "test": "wilcoxon_signed_rank",
+        "n_nonzero": 8,
+        "w_stat": 18.0,
+        "p_value": 1.0,
+        "rank_biserial": 0.0,
+        "median_diff": 0.0054,
+        "ci_95_low": -0.039,
+        "ci_95_high": 0.0352,
+        "significant_at_0_05": false,
+        "note": "Difference is not statistically significant (p=1.0, n=8, r_rb=0.0; minimum n=6 needed for two-sided p<0.05).",
+        "skipped_pairs": 0
+      }
+    },
+    "wilcoxon_adaptive_vs_static_default_latency": {
+      "test": "wilcoxon_signed_rank",
+      "n_nonzero": 8,
+      "w_stat": 15.0,
+      "p_value": 0.742188,
+      "rank_biserial": 0.1667,
+      "median_diff": 10.155,
+      "ci_95_low": -43.53,
+      "ci_95_high": 20.21,
+      "significant_at_0_05": false,
+      "note": "Difference is not statistically significant (p=0.742188, n=8, r_rb=0.1667; minimum n=6 needed for two-sided p<0.05).",
+      "skipped_pairs": 0
+    },
+    "markdown_table": "| Arm | Trials | THP Success Rate | Latency Median (min-max ms) | Total compact_stall | Compaction CPU Median (s) | Mode Changes | Kernel Writes |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| static-0 | 8 | 100.0% | 58.02 (39.48-82.29) | 0 | 0.208 (0.195-0.227) | 0 | 0 |\n| static-default | 8 | 100.0% | 56.445 (36.66-100.01) | 0 | 0.2 (0.159-0.255) | 0 | 0 |\n| static-80 | 8 | 100.0% | 56.785 (37.96-95.82) | 0 | 0.2 (0.145-0.268) | 0 | 0 |\n| adaptive | 8 | 100.0% | 54.335 (38.04-111.47) | 0 | 0.211 (0.154-0.286) | 8 | 8 |\n| adaptive-v7 | 8 | 100.0% | 51.04 (38.56-98.16) | 0 | 0.223 (0.173-0.293) | 8 | 0 |",
+    "any_compaction_stalls_observed": false,
+    "any_thp_fallbacks_observed": false,
+    "validated_under_fragmentation": false,
+    "note": "Zero compact_stall and thp_fault_fallback observed; adaptive benefit under fragmentation remains unvalidated."
+  }
+}

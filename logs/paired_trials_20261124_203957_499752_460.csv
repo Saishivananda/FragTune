@@ -1,0 +1,5 @@
+arm,trial_count,thp_success_rate_median,latency_median_ms,latency_min_ms,latency_max_ms,total_compact_stalls,compaction_cpu_median_s,total_mode_changes,total_kernel_writes
+static-0,8,0.459,227.52,188.63,307.16,5169,0.078,0,0
+static-default,8,0.684,218.62,151.27,253.01,4036,0.077,0,0
+static-80,8,0.878,142.995,116.55,262.19,1894,0.076,0,0
+adaptive,8,0.564,240.895,192.5,284.26,4516,0.147,8,8

@@ -1,0 +1,13 @@
+FragTune V7 bounded live monitor (fast-up / slow-down, LOW >= host default)
+Duration: 90s; interval: 2s
+Actuation requested: changes are bounded, rate-limited, and restored on exit.
+t=0.02s pressure=8.45% order9+=1753 baseline=WARMING_UP score=None mode=MEDIUM state=OBSERVE_ONLY action=BLOCKED_MISSING_INPUT
+t=2.02s pressure=8.52% order9+=1752 baseline=WARMING_UP score=None mode=MEDIUM state=OBSERVE_ONLY action=BLOCKED_MISSING_INPUT
+t=4.02s pressure=8.5% order9+=1752 baseline=WARMING_UP score=None mode=MEDIUM state=OBSERVE_ONLY action=BLOCKED_MISSING_INPUT
+t=6.02s pressure=8.46% order9+=1752 baseline=WARMING_UP score=None mode=MEDIUM state=OBSERVE_ONLY action=BLOCKED_MISSING_INPUT
+t=8.02s pressure=8.4% order9+=1753 baseline=BASELINE_ESTABLISHED score=3.16 mode=MEDIUM state=TRANSITION_PENDING action=WAITING_FOR_DWELL
+t=10.02s pressure=8.37% order9+=1753 baseline=TRACKING score=3.15 mode=MEDIUM state=TRANSITION_PENDING action=WAITING_FOR_DWELL
+t=12.02s pressure=8.38% order9+=1753 baseline=TRACKING score=3.16 mode=MEDIUM state=TRANSITION_PENDING action=WAITING_FOR_DWELL
+t=14.02s pressure=8.28% order9+=1755 baseline=TRACKING score=3.12 mode=MEDIUM state=TRANSITION_PENDING action=WAITING_FOR_DWELL
+t=16.02s pressure=8.83% order9+=1755 baseline=TRACKING score=3.23 mode=LOW state=MODE_CHANGED action=UNCHANGED
+t=18.02s pressure=9.24% order9+=1755 baseline=TRACKING score=3.3 mode=LOW state=OBSERVE_ONLY action=UNCHANGED

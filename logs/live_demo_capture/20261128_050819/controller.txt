@@ -1,0 +1,10 @@
+FragTune V7 bounded live monitor (fast-up / slow-down, LOW >= host default)
+Duration: 90s; interval: 2s
+Actuation requested: changes are bounded, rate-limited, and restored on exit.
+t=0.02s pressure=8.25% order9+=1760 baseline=WARMING_UP score=None mode=MEDIUM state=OBSERVE_ONLY action=BLOCKED_MISSING_INPUT
+t=2.02s pressure=8.26% order9+=1760 baseline=WARMING_UP score=None mode=MEDIUM state=OBSERVE_ONLY action=BLOCKED_MISSING_INPUT
+t=4.02s pressure=8.23% order9+=1760 baseline=WARMING_UP score=None mode=MEDIUM state=OBSERVE_ONLY action=BLOCKED_MISSING_INPUT
+t=6.02s pressure=8.21% order9+=1760 baseline=WARMING_UP score=None mode=MEDIUM state=OBSERVE_ONLY action=BLOCKED_MISSING_INPUT
+t=8.02s pressure=8.27% order9+=1759 baseline=BASELINE_ESTABLISHED score=3.1 mode=MEDIUM state=TRANSITION_PENDING action=WAITING_FOR_DWELL
+t=10.02s pressure=8.25% order9+=1759 baseline=TRACKING score=3.1 mode=MEDIUM state=TRANSITION_PENDING action=WAITING_FOR_DWELL
+t=12.02s pressure=8.27% order9+=1759 baseline=TRACKING score=3.1 mode=MEDIUM state=TRANSITION_PENDING action=WAITING_FOR_DWELL

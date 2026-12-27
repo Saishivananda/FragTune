@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-11-27T16:22:18+00:00",
+  "mode": "standard",
+  "kernel_interfaces_written": false,
+  "configuration": {
+    "total_mib": 512,
+    "chunk_kib": 64,
+    "thp_mib": 128,
+    "hold_seconds": 30.0
+  },
+  "thp_allocation_latency_ms": 95.17,
+  "total_duration_seconds": 30.523,
+  "vmstat_deltas": {
+    "thp_fault_alloc": 64,
+    "thp_fault_fallback": 0,
+    "compact_stall": 0,
+    "compact_success": 0,
+    "compact_fail": 0,
+    "compact_migrate_scanned": 0,
+    "compact_free_scanned": 0
+  },
+  "limitations": [
+    "VM counters are system-wide and not attributable solely to this process."
+  ]
+}

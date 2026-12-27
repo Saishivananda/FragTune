@@ -1,0 +1,10 @@
+timestamp,memory_pressure_pct,fragmentation_indicator_pct,policy,target_value,current_kernel_value,candidate_samples,confirmed,action,reason
+2026-10-15T13:55:20+00:00,7.59,53.42,MEDIUM,20,20,1,False,OBSERVE_ONLY,Mixed or intermediate measurements
+2026-10-15T13:55:25+00:00,7.56,55.78,MEDIUM,20,20,2,False,OBSERVE_ONLY,Mixed or intermediate measurements
+2026-10-15T13:55:30+00:00,7.55,55.73,MEDIUM,20,20,3,True,OBSERVE_ONLY,Mixed or intermediate measurements
+2026-10-15T13:55:35+00:00,7.55,55.21,MEDIUM,20,20,4,True,OBSERVE_ONLY,Mixed or intermediate measurements
+2026-10-15T13:55:40+00:00,7.55,56.26,MEDIUM,20,20,5,True,OBSERVE_ONLY,Mixed or intermediate measurements
+2026-10-15T13:55:45+00:00,7.55,54.24,MEDIUM,20,20,6,True,OBSERVE_ONLY,Mixed or intermediate measurements
+2026-10-15T13:55:50+00:00,7.53,57.69,MEDIUM,20,20,7,True,OBSERVE_ONLY,Mixed or intermediate measurements
+2026-10-15T13:55:55+00:00,7.53,57.28,MEDIUM,20,20,8,True,OBSERVE_ONLY,Mixed or intermediate measurements
+2026-10-15T13:56:00+00:00,7.53,57.28,MEDIUM,20,20,9,True,OBSERVE_ONLY,Mixed or intermediate measurements

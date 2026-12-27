@@ -1,0 +1,5 @@
+phase,sample_count,avg_memory_pressure_pct,avg_fragmentation_indicator_pct,min_memory_pressure_pct,max_memory_pressure_pct,min_fragmentation_indicator_pct,max_fragmentation_indicator_pct
+BEFORE_FIRST_EVENT,1,7.57,32.87,7.57,7.57,32.87,32.87
+BASELINE,4,7.62,46.86,7.62,7.62,45.45,48.36
+ALLOCATED_AND_HELD,4,9.34,35.76,9.33,9.34,33.82,38.88
+RELEASED,4,7.65,40.63,7.64,7.66,35.4,42.67

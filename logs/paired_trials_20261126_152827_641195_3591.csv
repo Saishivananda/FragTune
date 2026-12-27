@@ -1,0 +1,12 @@
+arm,trial_count,thp_success_rate_median,latency_median_ms,latency_min_ms,latency_max_ms,total_compact_stalls,compaction_cpu_median_s,total_mode_changes,total_kernel_writes
+static-0,8,,,,,,0.233,0,0
+static-default,8,,,,,,0.22,0,0
+static-80,8,,,,,,0.234,0,0
+adaptive,8,,,,,,0.223,8,8
+adaptive-v7,8,,,,,,0.251,8,0
+
+arm,baseline,metric,n_pairs,median_diff,ci_95_low,ci_95_high,rank_biserial,p_value,p_adjusted_holm,significant_holm_0_05
+static-0,static-default,compaction_cpu_seconds,8,0.0166,-0.0158,0.0559,0.3889,0.382812,1.0,False
+static-80,static-default,compaction_cpu_seconds,8,0.0139,-0.0351,0.0514,0.2222,0.640625,1.0,False
+adaptive,static-default,compaction_cpu_seconds,8,0.0038,-0.0404,0.053,0.1667,0.742188,1.0,False
+adaptive-v7,static-default,compaction_cpu_seconds,8,0.0292,-0.0018,0.0975,0.6111,0.148438,0.593752,False

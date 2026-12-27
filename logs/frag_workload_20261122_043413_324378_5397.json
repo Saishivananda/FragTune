@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-11-22T04:34:13+00:00",
+  "configuration": {
+    "total_mib": 1024,
+    "chunk_kib": 64,
+    "thp_mib": 256,
+    "hold_seconds": 5.0
+  },
+  "thp_allocation_latency_ms": 145.59,
+  "total_duration_seconds": 5.885,
+  "vmstat_deltas": {
+    "thp_fault_alloc": 128,
+    "thp_fault_fallback": 0,
+    "compact_stall": 0,
+    "compact_success": 0,
+    "compact_fail": 0,
+    "compact_migrate_scanned": 0,
+    "compact_free_scanned": 0
+  }
+}

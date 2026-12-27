@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FragTune – Workload-Aware Memory Compaction in Linux</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #131c31;
+      --panel-alt: #19243e;
+      --border: #293654;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      padding: 18px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: #070b15;
+    }
+    header h1 { margin: 0; font-size: 1.3rem; letter-spacing: -0.01em; }
+    header .sub { color: var(--muted); font-size: 0.84rem; margin-top: 2px; }
+    .controls { display: flex; gap: 12px; align-items: center; }
+    button, select {
+      background: var(--panel-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 13px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    button:hover, select:hover { border-color: var(--accent); }
+    .verify-link { background: var(--panel-alt); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 7px 13px; font-size: 0.85rem; text-decoration: none; }
+    .verify-link:hover { border-color: var(--accent); }
+    main { max-width: 1280px; margin: 0 auto; padding: 22px 28px 52px; }
+
+    .arch-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .arch-step {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .banner {
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 0.89rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .banner.warn {
+      background: rgba(245, 158, 11, 0.11);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+    .banner.ok {
+      background: rgba(34, 197, 94, 0.11);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .card .label { color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+    .card .value { font-size: 1.65rem; font-weight: 700; margin: 5px 0; font-variant-numeric: tabular-nums; }
+    .card .note { font-size: 0.8rem; color: var(--muted); }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+    .pill.ok { background: rgba(34, 197, 94, 0.18); color: #86efac; }
+    .pill.warn { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+    .pill.missing { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+    .pill.info { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .buddy-card { align-self: start; }
+    .buddy-card #buddyChart { height: auto; aspect-ratio: 560 / 200; display: block; }
+    @media (max-width: 960px) { .two-col { grid-template-columns: 1fr; } }
+    h2 { font-size: 0.98rem; margin: 0 0 10px; color: var(--accent); letter-spacing: 0.01em; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { color: var(--muted); font-weight: 600; }
+    code { background: #0b1120; padding: 2px 5px; border-radius: 4px; font-size: 0.82em; }
+
+    .score-bar-wrap {
+      margin: 10px 0 14px;
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      height: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .score-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #22c55e, #f59e0b 65%, #ef4444);
+      transition: width 0.3s ease;
+    }
+    .threshold-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: -8px;
+      margin-bottom: 10px;
+    }
+
+    .tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .tab.active { background: var(--accent); color: #0b1120; border-color: var(--accent); font-weight: 600; }
+    .hidden { display: none; }
+
+    .summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 9px 12px;
+      margin-top: 10px;
+      border-radius: 6px;
+      background: #0b1120;
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .chart-wrap { position: relative; }
+    #tip { position: absolute; pointer-events: none; background: #0b1120; border: 1px solid var(--accent); border-radius: 6px; padding: 6px 9px; font-size: 0.76rem; line-height: 1.4; display: none; z-index: 5; white-space: nowrap; }
+    .bar-row { display: grid; grid-template-columns: 118px 1fr 90px; gap: 8px; align-items: center; font-size: 0.8rem; margin: 5px 0; font-variant-numeric: tabular-nums; }
+    .bar-track { position: relative; height: 16px; background: #0b1120; border: 1px solid var(--border); border-radius: 4px; }
+    .bar-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; opacity: 0.85; }
+    .bar-whisker { position: absolute; top: 7px; height: 2px; background: #e2e8f0; }
+    .bar-cap { position: absolute; top: 3px; width: 2px; height: 10px; background: #e2e8f0; }
+    .dwell-dots span { display:inline-block; width:10px; height:10px; border-radius:50%; background:#293654; margin-right:4px; }
+    .dwell-dots span.on { background: var(--warn); }
+    .tiny { font-size: 0.74rem; color: var(--muted); }
+    a.dl { color: var(--accent); font-size: 0.82rem; margin-right: 12px; }
+    svg { width: 100%; height: 200px; background: #0b1120; border-radius: 6px; border: 1px solid var(--border); }
+    .pulse-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); margin-right: 6px; box-shadow: 0 0 0 0 rgba(34,197,94,0.6); animation: pulse 2s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.6); } 70% { box-shadow: 0 0 0 6px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
+    .pill.mode-LOW { background: rgba(56,189,248,0.18); color: #7dd3fc; }
+    .pill.mode-MEDIUM { background: rgba(245,158,11,0.20); color: #fcd34d; }
+    .pill.mode-HIGH { background: rgba(239,68,68,0.22); color: #fca5a5; }
+    .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 10px 0 14px; }
+    .kpi-box { background: #0b1120; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+    .kpi-box .k-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-box .k-val { font-size: 1.05rem; font-weight: 700; margin-top: 2px; color: var(--text); font-variant-numeric: tabular-nums; }
+    .kpi-box .k-sub { font-size: 0.75rem; color: var(--muted); }
+    #pollStatus { min-width: 132px; display: inline-flex; align-items: center; font-variant-numeric: tabular-nums; }
+    .summary-strip { min-height: 40px; align-items: center; }
+    .mode-switch { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--panel); }
+    .mode-switch button { border: none; border-radius: 0; padding: 7px 12px; background: transparent; color: var(--muted); font-weight: 600; }
+    .mode-switch button.active { background: var(--accent); color: #070b15; }
+    .sim-panel { border: 1px solid rgba(56, 189, 248, 0.45); background: linear-gradient(180deg, rgba(56,189,248,0.06), rgba(19,28,49,0.95)); margin-bottom: 18px; }
+    .sim-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+    .sim-group { display: flex; flex-direction: column; gap: 4px; font-size: 0.78rem; color: var(--muted); }
+    .sim-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn-primary { background: var(--accent); color: #070b15; border-color: var(--accent); font-weight: 600; }
+    .btn-warn { border-color: rgba(245,158,11,0.6); color: #fcd34d; }
+    .btn-danger { border-color: rgba(239,68,68,0.6); color: #fca5a5; }
+    .btn-ok { border-color: rgba(34,197,94,0.6); color: #86efac; }
+    .slider-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 10px 0 12px; }
+    .slider-card { background: #0b1120; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 0.8rem; }
+    .slider-card input[type="range"] { width: 100%; margin-top: 6px; accent-color: var(--accent); cursor: pointer; }
+    .sim-log { height: 135px; overflow-y: auto; background: #0b1120; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 0.78rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .sim-log-item { padding: 3px 0; border-bottom: 1px solid rgba(41,54,84,0.5); display: flex; gap: 8px; }
+    .sim-log-item:last-child { border-bottom: none; }
+    .arch-step.lit { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 1px rgba(56,189,248,0.35); }
+    .delta-up { color: #86efac; font-weight: 600; }
+    .delta-down { color: #fca5a5; font-weight: 600; }
+    .evidence { margin-top: 18px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); overflow: hidden; }
+    .evidence-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+    .evidence-tab.active { background: var(--accent); color: #0b1120; border-color: var(--accent); font-weight: 650; }
+    .evidence .card { border: 0; border-radius: 0; margin: 0 !important; }
+    /* Dashboard hierarchy: status, key metrics, controls, trend, and detail. */
+    body { background: radial-gradient(ellipse at 15% -10%, #173455 0, transparent 42%), #080e1a; }
+    header { background: rgba(8, 15, 29, .96); padding: 20px max(28px, calc((100% - 1420px) / 2)); }
+    header h1 { font-size: clamp(1.55rem, 2vw, 1.8rem); color: #f5faff; letter-spacing: -.035em; }
+    header h1 .sub { font-size: clamp(.95rem, 1.2vw, 1.1rem); letter-spacing: .01em; font-weight: 400; }
+    .controls { flex-wrap: wrap; }
+    header > div, .controls, .sim-group, .two-col > *, .grid > * { min-width: 0; }
+    header h1 { overflow-wrap: anywhere; }
+    main { max-width: 1420px; display: flex; flex-direction: column; gap: 16px; padding-top: 24px; }
+    main > * { margin-bottom: 0 !important; min-width: 0; }
+    .arch-strip { order: 0; }
+    #safetyBanner { order: 1; }
+    #simPanel { order: 2; }
+    main > .grid { order: 3; }
+    #liveController { order: 4; }
+    #liveVerification { order: 5; }
+    #trendCard { order: 6; }
+    main > .two-col { order: 7; }
+    .evidence { order: 8; margin-top: 0; }
+    .card, .evidence { background: linear-gradient(145deg, #142138, #101a2e); border-color: #263957; border-radius: 14px; box-shadow: 0 12px 30px rgba(0,0,0,.13); }
+    .grid { gap: 12px; }
+    .grid .card { padding: 20px; border-top: 2px solid #38bdf8; }
+    .grid .card:nth-child(2) { border-top-color: #a78bfa; }
+    .grid .card:nth-child(3) { border-top-color: #34d399; }
+    .grid .card:nth-child(4) { border-top-color: #fbbf24; }
+    .card .value { color: #f8fbff; font-size: 1.9rem; letter-spacing: -.03em; }
+    h2 { color: #e4f4ff; font-size: 1.02rem; }
+    .summary-strip { background: rgba(5, 12, 24, .6); border-color: #253952; }
+    .arch-step { background: transparent; border-color: #293b55; border-radius: 999px; }
+    .mode-switch { padding: 3px; border-radius: 10px; }
+    .mode-switch button { border-radius: 7px; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    .evidence { overflow-x: auto; }
+    @media (max-width: 720px) { header, main { padding-left: 16px; padding-right: 16px; } .controls { width: 100%; } .threshold-ticks { gap: 4px; flex-wrap: wrap; } .two-col .card, .evidence { overflow-x: auto; } .sim-row .sim-group { width: 100%; margin-left: 0 !important; } .sim-group select { max-width: 100%; } .bar-row { grid-template-columns: 90px minmax(80px, 1fr) 65px; } }
+    @media print {
+      body { background: #fff; color: #111; }
+      header { background: #fff; border-color: #ccc; }
+      .controls, #refreshBtn, #reloadLogsBtn, #printBtn, a.dl { display: none !important; }
+      .card, .kpi-box, .summary-strip { background: #fff; border-color: #ccc; color: #111; }
+      h2 { color: #0369a1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>FragTune <span class="sub">– Workload-Aware Memory Compaction in Linux</span></h1>
+    </div>
+    <div class="controls">
+      <div class="mode-switch" role="group" aria-label="Dashboard Data Source">
+        <button id="modeLiveBtn" type="button" class="active">Live Telemetry</button>
+        <button id="modeSimBtn" type="button">Closed-Loop Simulator</button>
+      </div>
+      <span class="sub" id="pollStatus"><span class="pulse-dot"></span>Live</span>
+      <button id="refreshBtn" type="button" title="Shortcut: R">Sample Now</button>
+      <button id="printBtn" type="button" title="Print / Save PDF">Print Report</button>
+      <label class="sub" title="Shortcut: Space"><input type="checkbox" id="autoPoll" checked /> Auto-poll</label>
+    </div>
+  </header>
+
+  <main>
+    <div class="arch-strip" aria-label="FragTune control loop">
+      <span class="arch-step" id="arch1">Telemetry</span> &rarr;
+      <span class="arch-step" id="arch2">Baseline</span> &rarr;
+      <span class="arch-step" id="arch3">Risk Score</span> &rarr;
+      <span class="arch-step" id="arch4">Stable Decision</span> &rarr;
+      <span class="arch-step" id="arch5">Guarded Action</span>
+    </div>
+
+    <div class="banner warn" id="safetyBanner">
+      Checking controller readiness and kernel safety boundaries...
+    </div>
+
+    <section class="card sim-panel hidden" id="simPanel">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+        <div>
+          <h2 style="margin:0;">Closed-Loop Memory Compaction Simulator</h2>
+          <div class="tiny" id="simPhaseLine">Scenario: -- | Tick: 0 | Simulated Time: 0s</div>
+        </div>
+        <div class="sim-btns">
+          <button id="simPlayBtn" type="button" class="btn-primary">Pause</button>
+          <button id="simStepBtn" type="button">+1 Step</button>
+          <button id="simStep5Btn" type="button">+5 Steps</button>
+          <select id="simSpeedSelect" aria-label="Simulation speed">
+            <option value="1" selected>Speed 1x</option>
+            <option value="2">Speed 2x</option>
+            <option value="5">Speed 5x</option>
+          </select>
+          <button id="simResetBtn" type="button">Reset</button>
+        </div>
+      </div>
+
+      <div class="sim-row">
+        <div class="sim-group">
+          <label for="simScenario">Workload scenario</label>
+          <select id="simScenario">
+            <option value="cycle">Auto Demo Cycle (All Phases)</option>
+            <option value="idle">Low-Pressure Idle</option>
+            <option value="fragmentation">Repeated Alloc/Free Fragmentation</option>
+            <option value="thp_burst">THP / Large-Allocation Burst</option>
+            <option value="mixed_pressure">Mixed Lifetimes + High Pressure</option>
+            <option value="cost_thrash">Compaction Thrashing (Cost Brake)</option>
+          </select>
+        </div>
+        <div class="sim-group">
+          <label for="simPolicy">Controller policy</label>
+          <select id="simPolicy">
+            <option value="adaptive_v6">FragTune V6 (Adaptive + 3-Sample Dwell + Cost Brake)</option>
+            <option value="adaptive_v7">FragTune V7 (Fast-Up / Slow-Down + Cost Brake)</option>
+            <option value="static_0">Baseline: Static 0 (Proactive Compaction Off)</option>
+            <option value="static_20">Baseline: Static Default (20)</option>
+            <option value="static_80">Baseline: Static Aggressive (80)</option>
+          </select>
+        </div>
+        <div class="sim-group" style="margin-left:auto;">
+          <span>Demonstrate a controller response</span>
+          <div class="sim-btns">
+            <button id="injThpBtn" type="button" class="btn-warn">Inject THP Burst</button>
+            <button id="injCostBtn" type="button" class="btn-danger">Trigger Cost Brake (&ge;60)</button>
+            <button id="injRecBtn" type="button" class="btn-ok">Recover to Idle</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-strip" id="simComparisonStrip"></div>
+
+      <div>
+        <div class="tiny" style="margin-bottom:4px;"><strong>Closed-Loop Decision &amp; Actuation Log</strong> (newest first)</div>
+        <div class="sim-log" id="simDecisionLog"></div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <div class="card">
+        <div class="label">Memory Pressure</div>
+        <div class="value" id="valPressure">--</div>
+        <div class="note"><code>/proc/meminfo</code> (MemTotal vs MemAvailable)</div>
+      </div>
+      <div class="card">
+        <div class="label">Fragmentation Indicator</div>
+        <div class="value" id="valLowShare">--</div>
+        <div class="note">Low-order free-page share; lower is healthier</div>
+      </div>
+      <div class="card">
+        <div class="label">Contiguous Capacity</div>
+        <div class="value" id="valHighBlocks">--</div>
+        <div class="note" id="valBaselineNote">Baseline: --</div>
+      </div>
+      <div class="card">
+        <div class="label" id="decisionLabel">V6 Observation Score &amp; Mode</div>
+        <div class="value" id="valScoreMode">--</div>
+        <div class="note" id="valActionNote">Action: --</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h2 id="decisionTitle">V6 Observation Details</h2>
+        <div class="score-bar-wrap">
+          <div class="score-bar-fill" id="scoreBar" style="width: 0%;"></div>
+        </div>
+        <div class="threshold-ticks" id="thresholdTicks">
+          <span>0 (LOW)</span>
+          <span>30 (DOWN_MED)</span>
+          <span>40 (UP_MED)</span>
+          <span>60 (DOWN_HI)</span>
+          <span>75 (UP_HI)</span>
+          <span>100</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Signal</th><th>Weight</th><th>Current Value</th><th>Source</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Memory Pressure</td><td data-w="pressure">--</td><td id="sigPressure">--</td><td><code>/proc/meminfo</code></td></tr>
+            <tr><td>High-Order Loss</td><td data-w="high_order_loss">--</td><td id="sigLoss">--</td><td><code>/proc/buddyinfo</code></td></tr>
+            <tr><td>Low-Order Share</td><td data-w="low_order_share">--</td><td id="sigLowShare">--</td><td><code>/proc/buddyinfo</code></td></tr>
+            <tr><td>THP Demand</td><td data-w="thp_demand">--</td><td id="sigThp">--</td><td><code>/proc/vmstat</code></td></tr>
+            <tr><td>Compaction Cost</td><td>brake only</td><td id="sigCost">--</td><td><code>tracefs</code></td></tr>
+          </tbody>
+        </table>
+        <div class="summary-strip" id="dwellStrip">
+          <span><strong>Dwell:</strong> <span class="dwell-dots" id="dwellDots"></span> <span id="dwellText">--</span></span>
+          <span><strong>Cost brake:</strong> <span id="brakeBadge">--</span></span>
+          <span><strong>Policy:</strong> <span id="actBadge" class="pill info">OBSERVATION ONLY</span></span>
+        </div>
+        <div class="summary-strip"><span><strong>Mode:</strong> <span id="polMode">--</span></span><span><strong>State:</strong> <span id="polState">--</span></span><span><strong>Reason:</strong> <span id="polReason">--</span></span></div>
+      </div>
+
+      <div class="card buddy-card">
+        <h2>Memory Contiguity by Buddy Order</h2>
+        <svg id="buddyChart" viewBox="0 0 560 200" aria-label="Buddy order distribution"></svg>
+        <div class="note" style="margin-top:8px;">
+          Blue: Orders 0–8 (4 KiB – 1 MiB) &nbsp;|&nbsp; Green: Orders 9–10 (2 MiB – 4 MiB THP-capable contiguous blocks)
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="liveController" style="margin-bottom:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
+        <div><h2 style="margin:0;">Live Controller · V7</h2><div class="note">Guarded kernel actuation · maximum 5 minutes · restores the original setting on stop</div></div>
+        <div class="sim-btns"><button id="controllerStart" type="button" class="btn-primary">Start Controller</button><button id="controllerStop" type="button" disabled>Stop &amp; Restore</button></div>
+      </div>
+      <div class="summary-strip"><span id="controllerStatus" aria-live="polite">Checking controller status...</span></div>
+      <div class="tiny" id="controllerHint" style="margin-top:8px;"></div>
+    </div>
+    <div class="card" id="liveVerification" style="margin-bottom:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
+        <div><h2 style="margin:0;">Live Verification</h2><div class="note">Run a real bounded Ubuntu memory workload and observe the telemetry trend below.</div></div>
+        <button id="startVerification" type="button" class="btn-primary">Run Real Workload</button>
+      </div>
+      <div class="summary-strip"><span id="verificationStatus" aria-live="polite">Ready · 512 MiB workload + 128 MiB THP · 90-second hold</span></div>
+      <div class="tiny" style="margin-top:8px;">Start the V7 controller first. Kernel changes depend on real signals and are not guaranteed.</div>
+      <details style="margin-top:10px;"><summary class="tiny" style="cursor:pointer;">Run manually in Ubuntu terminal</summary><code>cd ~/FragTune/FragTune &amp;&amp; python3 src/fragmentation_workload.py --total-mib 512 --thp-mib 128 --verification-hold</code></details>
+    </div>
+    <div class="card" id="trendCard" style="margin-bottom: 18px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+        <span style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+      <h2 style="margin:0;">Telemetry Trend</h2>
+          <span id="sourceBadge" class="pill info">LIVE TELEMETRY</span>
+        </span>
+        <span style="display:flex; gap:8px; flex-wrap:wrap;">
+          <select id="windowSelect" aria-label="Live window"><option value="12">Last 1 min</option><option value="60">Last 5 min</option><option value="0" selected>All buffered</option></select>
+          <select id="monitorSelect"><option value="live">Live Session Buffer</option></select>
+        </span>
+      </div>
+      <div class="chart-wrap"><svg id="historyChart" viewBox="0 0 960 240" style="height:240px" aria-label="Historical pressure, order-9+ blocks, and score chart"></svg><div id="tip"></div></div>
+      <div class="summary-strip" id="monitorSummary">
+        <span>Left axis 0–100: <b style="color:#38bdf8">Pressure %</b>, <b style="color:#f59e0b">V6 score</b> (dashed lines = hysteresis thresholds). Right axis: <b style="color:#22c55e">Order-9+ blocks</b>. Shading: MEDIUM / HIGH mode.</span>
+      </div>
+    </div>
+
+    <section class="evidence">
+      <div class="evidence-tabs" role="tablist" aria-label="Evidence views">
+        <button class="evidence-tab active" id="evaluationTab" type="button" role="tab">Evaluation evidence</button>
+        <button class="evidence-tab" id="logsTab" type="button" role="tab">Recorded logs</button>
+      </div>
+      <div id="evaluationPanel">
+    <div class="card" style="margin-bottom:0;">
+      <h2>Evaluation Guide</h2>
+      <div class="summary-strip">
+        <span><strong>Latency:</strong> lower is better</span>
+        <span><strong>THP success:</strong> higher is better</span>
+        <span><strong>CPU and stalls:</strong> lower is better</span>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom: 18px;" id="pairedCard">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2 style="margin:0;" id="pairedTitle">Paired Stress Evaluation</h2>
+        <span><a class="dl" href="/api/analysis/paired?format=csv">Download CSV</a><a class="dl" href="/api/analysis/paired?format=json-download">Download JSON</a></span>
+      </div>
+      <div id="pairedMeta" class="note" style="margin:6px 0 10px;">Loading...</div>
+      <div id="pairedHighlights" class="kpi-strip"></div>
+      <div id="pairedWarn"></div>
+      <div class="two-col" style="margin-bottom:10px;">
+        <div>
+          <div id="pairedBars"></div>
+        </div>
+        <div>
+          <table>
+            <thead><tr><th>Arm</th><th>n</th><th>THP success</th><th>Latency med (min–max ms)</th><th>Stalls</th><th>CPU med (s)</th></tr></thead>
+            <tbody id="pairedBody"><tr><td colspan="6">Loading...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <h2 style="margin-top:6px;">Paired Wilcoxon tests vs static-default</h2>
+      <table>
+        <thead><tr><th>Arm</th><th>Metric</th><th>n pairs</th><th>Median diff [95% CI]</th><th>Effect (r_rb)</th><th>p (raw)</th><th>p (Holm)</th><th></th></tr></thead>
+        <tbody id="pairedTests"></tbody>
+      </table>
+      <ul id="pairedCaveats" class="tiny"></ul>
+    </div>
+      </div>
+
+    <div class="card hidden" id="logsPanel">
+      <div style="display:flex; justify-content:space-between; align-items:center;"><h2>Experimental Evaluation &amp; Recorded Logs</h2><button id="reloadLogsBtn" type="button">Reload logs</button></div>
+      <div class="tabs">
+        <button class="tab active" data-tab="workloads">Fragmentation Workloads (THP Latency)</button>
+        <button class="tab" data-tab="controlled">Controlled Experiments (256 MiB)</button>
+        <button class="tab" data-tab="thp">Paired THP Probes (madvise)</button>
+        <button class="tab" data-tab="audit">Signal Audits (/proc/vmstat)</button>
+      </div>
+
+      <div id="tab-workloads">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <p class="note">Alternating-hole fragmentation runs measuring MADV_HUGEPAGE allocation latency and VM counter deltas.</p>
+          <button id="toggleWorkloadsBtn" type="button" class="hidden">Show all records</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Workload Log</th><th>Total / THP (MiB)</th><th>THP Alloc Latency</th><th>Duration</th><th>thp_fault_alloc</th><th>thp_fault_fallback</th><th>compact_stall</th>
+            </tr>
+          </thead>
+          <tbody id="workloadBody"><tr><td colspan="7">Loading...</td></tr></tbody>
+        </table>
+      </div>
+
+      <div id="tab-controlled" class="hidden">
+        <p class="note">All-zone runs and legacy Normal-only runs are separated because their buddy-order aggregates have different semantics.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Log File</th><th>Scope</th><th>Baseline Order-9+</th><th>Workload Order-9+</th><th>Recovery Order-9+</th><th>Workload Δ</th>
+            </tr>
+          </thead>
+          <tbody id="ctrlBody"><tr><td colspan="6">Loading...</td></tr></tbody>
+        </table>
+      </div>
+
+      <div id="tab-thp" class="hidden">
+        <p class="note">Paired per-mapping madvise comparison (MADV_NOHUGEPAGE vs MADV_HUGEPAGE). Global counters cannot prove causality.</p>
+        <table>
+          <thead>
+            <tr><th>Config</th><th>Runs</th><th>Metric</th><th>Ordinary Median</th><th>THP Median</th></tr>
+          </thead>
+          <tbody id="thpBody"><tr><td colspan="5">Loading...</td></tr></tbody>
+        </table>
+      </div>
+
+      <div id="tab-audit" class="hidden">
+        <p class="note">Descriptive global /proc/vmstat rates. Zero denominators remain unavailable (never mapped to 0 demand).</p>
+        <table>
+          <thead>
+            <tr><th>Audit File</th><th>Intervals</th><th>THP Fault Alloc</th><th>THP Fallback Rate</th><th>Compact Stall/s</th><th>Kernel Writes</th></tr>
+          </thead>
+          <tbody id="auditBody"><tr><td colspan="6">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    </section>
+  </main>
+
+  <script>
+    const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const fmt = (v, suffix = "") => (v === null || v === undefined ? "Unavailable" : `${esc(v)}${suffix}`);
+    const $ = (id) => document.getElementById(id);
+    let CONFIG = null;
+    let dataMode = "live";      // "live" | "sim"
+    let simRunning = true;
+    let pollTimer = null;
+    let liveData = [];          // normalized live buffer
+    let viewData = [];          // currently drawn series
+    let isRefreshing = false;   // in-flight guard
+    let simControlPending = false;
+    let simGeneration = 0;
+    let viewGeneration = 0;
+    let simControlQueue = Promise.resolve();
+    let verificationError = "";
+    let lastBuddyKey = "";
+    let lastLiveKey = "";
+    let workloadRecords = [];
+    let showAllWorkloads = false;
+    const etags = {};
+
+    async function getJSON(url) {
+      const headers = etags[url] ? { "If-None-Match": etags[url].tag } : {};
+      const res = await fetch(url, { headers });
+      if (res.status === 304 && etags[url]) return etags[url].body;
+      const body = await res.json();
+      const tag = res.headers.get("ETag");
+      if (tag) etags[url] = { tag, body };
+      return body;
+    }
+
+    function renderBuddyChart(orders) {
+      const svg = $("buddyChart");
+      if (!orders || !orders.length) {
+        svg.innerHTML = `<text x="20" y="100" fill="#94a3b8" font-size="13">No buddyinfo data available</text>`;
+        return;
+      }
+      const maxVal = Math.max(1, ...orders);
+      const w = 560, h = 200, pad = 28;
+      const bw = (w - pad * 2) / orders.length;
+      let out = "";
+      orders.forEach((val, idx) => {
+        const barH = ((val / maxVal) * (h - 58));
+        const x = pad + idx * bw + 4;
+        const y = h - 28 - barH;
+        const color = idx >= 9 ? "#22c55e" : "#38bdf8";
+        out += `<rect x="${x}" y="${y}" width="${Math.max(8, bw - 8)}" height="${barH}" fill="${color}" rx="3"/>`;
+        out += `<text x="${x + (bw - 8)/2}" y="${h - 10}" fill="#94a3b8" font-size="11" text-anchor="middle">O${idx}</text>`;
+        out += `<text x="${x + (bw - 8)/2}" y="${Math.max(14, y - 4)}" fill="#e2e8f0" font-size="10" text-anchor="middle">${esc(val)}</text>`;
+      });
+      svg.innerHTML = out;
+    }
+
+    // ---------- History chart: shared 0-100 left axis, own right axis, thresholds, shading, tooltip ----------
+    const CH = { w: 960, h: 240, l: 40, r: 48, t: 24, b: 28 };
+    function normLive(p) {
+      return {
+        t: p.timestamp,
+        p: p.pressure_pct,
+        b: p.high_order_blocks,
+        s: p.score,
+        mode: p.mode,
+        state: p.state,
+        act: p.actuator_value ?? null,
+        actStatus: p.actuator_status ?? null,
+      };
+    }
+    function normLog(r) {
+      return { t: r.timestamp, p: r.memory_pressure_pct, b: r.high_order_blocks_all_zones, s: r.score, mode: r.mode, state: r.state,
+               act: r.actuator_value, actStatus: r.actuator_status };
+    }
+    const hhmmss = (t) => (t && t.length >= 19 ? t.slice(11, 19) : (t || ""));
+
+    let hoverEv = null, hoverRaf = 0;
+    function updateSourceBadge() {
+      const sel = $("monitorSelect").value;
+      const b = $("sourceBadge");
+      if (sel !== "live") {
+        b.className = "pill warn";
+        b.textContent = "HISTORICAL CSV LOG";
+      } else if (dataMode === "sim") {
+        b.className = "pill ok";
+        b.textContent = "SYNTHETIC SIMULATOR";
+      } else {
+        b.className = "pill info";
+        b.textContent = "LIVE TELEMETRY";
+      }
+    }
+
+    function ensureHistorySvgLayers() {
+      const svg = $("historyChart");
+      if ($("historyPlot") && $("hit") && $("cross")) return;
+      const { w, h, l, r, t, b } = CH;
+      svg.innerHTML =
+        `<g id="historyPlot"></g>` +
+        `<line id="cross" x1="0" x2="0" y1="${t}" y2="${h - b}" stroke="#e2e8f0" stroke-opacity="0.5" style="display:none"/>` +
+        `<rect id="hit" x="${l}" y="${t}" width="${w - l - r}" height="${h - t - b}" fill="transparent"/>`;
+      const hit = $("hit"), cross = $("cross"), tip = $("tip");
+      hit.addEventListener("mousemove", (ev) => {
+        hoverEv = ev;
+        if (!hoverRaf) hoverRaf = requestAnimationFrame(drawHistoryTip);
+      });
+      hit.addEventListener("mouseleave", () => {
+        hoverEv = null;
+        cross.style.display = "none";
+        tip.style.display = "none";
+      });
+    }
+
+    function drawHistoryTip() {
+      hoverRaf = 0;
+      const cross = $("cross"), tip = $("tip"), svg = $("historyChart");
+      if (!hoverEv || viewData.length < 2 || !cross) {
+        if (tip) tip.style.display = "none";
+        return;
+      }
+      const { w, l, r } = CH;
+      const n = viewData.length;
+      const X = (i) => l + (i / (n - 1)) * (w - l - r);
+      const box = svg.getBoundingClientRect();
+      const sx = (hoverEv.clientX - box.left) * (w / Math.max(1, box.width));
+      const i = Math.max(0, Math.min(n - 1, Math.round(((sx - l) / (w - l - r)) * (n - 1))));
+      const p = viewData[i];
+      cross.setAttribute("x1", X(i));
+      cross.setAttribute("x2", X(i));
+      cross.style.display = "";
+      tip.innerHTML = `<b>${esc(hhmmss(p.t))}</b><br>pressure: ${esc(p.p ?? "n/a")}%<br>order-9+: ${esc(p.b ?? "n/a")}<br>score: ${esc(p.s ?? "n/a")}<br>mode: ${esc(p.mode ?? "n/a")} (${esc(p.state ?? "")})` +
+        (p.actStatus ? `<br>actuator: ${esc(p.actStatus)} ${p.act !== null && p.act !== undefined ? "= " + esc(p.act) : ""}` : "");
+      tip.style.display = "block";
+      const px = (X(i) / w) * box.width;
+      tip.style.left = Math.min(box.width - 170, px + 12) + "px";
+      tip.style.top = "30px";
+    }
+
+    function renderHistoryChart(points) {
+      viewData = points;
+      ensureHistorySvgLayers();
+      const plot = $("historyPlot");
+      if (points.length < 2) {
+        $("tip").style.display = "none";
+        $("cross").style.display = "none";
+        plot.innerHTML = `<text x="20" y="100" fill="#94a3b8" font-size="13">Collecting samples (need at least 2 points to plot)...</text>`;
+        return;
+      }
+      const { w, h, l, r, t, b } = CH;
+      const n = points.length;
+      const X = (i) => l + (i / (n - 1)) * (w - l - r);
+      const Y = (v) => h - b - (v / 100) * (h - t - b);
+      const blocks = points.map(p => p.b).filter(v => v !== null && v !== undefined);
+      const bMin = blocks.length ? Math.min(...blocks) : 0;
+      const bMax = blocks.length ? Math.max(...blocks, bMin + 1) : 1;
+      const YB = (v) => h - b - ((v - bMin) / (bMax - bMin)) * (h - t - b);
+      const path = (accessor, Yf) => {
+        let d = "", pen = false;
+        points.forEach((p, i) => {
+          const v = accessor(p);
+          if (v === null || v === undefined) { pen = false; return; }
+          d += `${pen ? "L" : "M"}${X(i).toFixed(1)},${Yf(v).toFixed(1)} `;
+          pen = true;
+        });
+        return d;
+      };
+      let out = "";
+      // mode shading
+      let segStart = 0;
+      for (let i = 1; i <= n; i++) {
+        if (i === n || points[i].mode !== points[segStart].mode) {
+          const m = points[segStart].mode;
+          if (m === "MEDIUM" || m === "HIGH") {
+            const x0 = X(segStart), x1 = X(Math.min(i, n - 1));
+            out += `<rect x="${x0.toFixed(1)}" y="${t}" width="${Math.max(1, x1 - x0).toFixed(1)}" height="${h - t - b}" fill="${m === "HIGH" ? "rgba(239,68,68,0.13)" : "rgba(245,158,11,0.10)"}"/>`;
+          }
+          segStart = i;
+        }
+      }
+      // gridlines + left axis
+      [0, 25, 50, 75, 100].forEach(v => {
+        out += `<line x1="${l}" x2="${w - r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#293654" stroke-width="0.6"/>`;
+        out += `<text x="${l - 5}" y="${Y(v) + 3}" fill="#94a3b8" font-size="10" text-anchor="end">${v}</text>`;
+      });
+      // hysteresis thresholds
+      if (CONFIG) {
+        const th = CONFIG.thresholds;
+        [["DOWN_MED", th.down_medium], ["UP_MED", th.up_medium], ["DOWN_HI", th.down_high], ["UP_HI", th.up_high]].forEach(([lab, v]) => {
+          out += `<line x1="${l}" x2="${w - r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#f59e0b" stroke-opacity="0.55" stroke-dasharray="2 4"/>`;
+          out += `<text x="${l + 3}" y="${Y(v) - 2}" fill="#f59e0b" fill-opacity="0.8" font-size="9">${lab} ${v}</text>`;
+        });
+      }
+      // right axis (order-9+ blocks)
+      [0, 0.5, 1].forEach(f => {
+        const v = bMin + f * (bMax - bMin);
+        out += `<text x="${w - r + 5}" y="${YB(v) + 3}" fill="#22c55e" font-size="10">${Math.round(v)}</text>`;
+      });
+      // time axis
+      [0, Math.floor((n - 1) / 2), n - 1].forEach((i, k) => {
+        out += `<text x="${X(i)}" y="${h - 8}" fill="#94a3b8" font-size="10" text-anchor="${k === 0 ? "start" : k === 2 ? "end" : "middle"}">${esc(hhmmss(points[i].t))}</text>`;
+      });
+      out += `<path d="${path(p => p.b, YB)}" fill="none" stroke="#22c55e" stroke-width="2"/>`;
+      out += `<path d="${path(p => p.p, Y)}" fill="none" stroke="#38bdf8" stroke-width="2.2"/>`;
+      out += `<path d="${path(p => p.s, Y)}" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5 3"/>`;
+      out += `<text x="${l}" y="14" fill="#94a3b8" font-size="10">%  /  score</text>`;
+      out += `<text x="${w - r}" y="14" fill="#22c55e" font-size="10" text-anchor="end">order-9+ blocks</text>`;
+      plot.innerHTML = out;
+      if (hoverEv) drawHistoryTip();
+    }
+
+    function drawLive() {
+      const win = parseInt($("windowSelect").value, 10);
+      renderHistoryChart(win > 0 ? liveData.slice(-win) : liveData);
+    }
+
+    // ---------- Overview ----------
+    function applyConfig() {
+      if (!CONFIG) return;
+      document.querySelectorAll("[data-w]").forEach(td => {
+        const v = CONFIG.weights[td.dataset.w];
+        td.textContent = v === undefined ? "--" : v.toFixed(2);
+      });
+      const th = CONFIG.thresholds;
+      $("thresholdTicks").innerHTML =
+        `<span>0 (LOW)</span><span>${th.down_medium} (DOWN_MED)</span><span>${th.up_medium} (UP_MED)</span><span>${th.down_high} (DOWN_HI)</span><span>${th.up_high} (UP_HI)</span><span>100</span>`;
+    }
+
+    function renderTelemetryPayload(data, dt = 0) {
+      const isSim = data.mode === "simulation";
+      if (isSim && data.simulation) simRunning = Boolean(data.simulation.running);
+      $("pollStatus").innerHTML = isSim
+        ? `<span class="pulse-dot"></span>${simRunning ? "Sim Running" : "Sim Paused"} · ${dt} ms`
+        : `<span class="pulse-dot"></span>Live · ${dt} ms`;
+      const env = data.environment, tel = data.telemetry, pol = data.policy, rd = data.readiness, pd = data.policy_detail || {};
+
+      const banner = $("safetyBanner");
+      const isReady = rd.score_inputs_ready;
+      const missing = (rd.missing_score_signals || []);
+      banner.className = `banner ${isReady ? "ok" : "warn"}`;
+      if (isSim) {
+        banner.innerHTML =
+          `<span><strong>Closed-Loop Simulator Active (${esc(rd.controller_mode)})</strong> — running real FragTune policy &amp; baseline tracker against a simulated Linux buddy allocator (in-memory only; no host kernel writes).</span>` +
+          `<span class="pill info">vm.compaction_proactiveness = ${esc(env.compaction_proactiveness.preview ?? "n/a")}</span>`;
+      } else {
+        banner.innerHTML = isReady
+          ? `<span><strong>V6 observation: all signals available</strong> — the Live Controller panel below shows V7 actuation and the actual kernel setting.</span>`
+          : `<span><strong>V6 observation: missing inputs</strong> — <code>${esc(missing.join(", ") || "None")}</code>. The separate V7 controller reports its own readiness in the Live Controller panel.</span>`;
+      }
+
+      $("decisionLabel").textContent = isSim ? "Simulated Controller Score & Mode" : "V6 Observation Score & Mode";
+      $("decisionTitle").textContent = isSim ? "Simulated Controller Decision" : "V6 Observation Details";
+
+      $("valPressure").textContent = tel.pressure_pct === null ? "Unavailable" : `${tel.pressure_pct}%`;
+      $("valLowShare").textContent = tel.low_order_share_pct === null ? "Unavailable" : `${tel.low_order_share_pct}%`;
+      $("valHighBlocks").textContent = tel.high_order_blocks === null ? "Unavailable" : tel.high_order_blocks;
+      $("valBaselineNote").textContent = `Baseline: ${tel.baseline.state} (${tel.baseline.baseline_blocks ?? "warming up"})`;
+      $("valScoreMode").textContent = `${pol.score === null ? "N/A" : pol.score} / ${pol.mode}`;
+      $("valActionNote").textContent = `Action: ${pol.action}`;
+      $("scoreBar").style.width = `${pol.score === null ? 0 : Math.min(100, Math.max(0, pol.score))}%`;
+      $("sigPressure").textContent = tel.pressure_pct === null ? "Unavailable" : `${tel.pressure_pct}%`;
+      $("sigLowShare").textContent = tel.low_order_share_pct === null ? "Unavailable" : `${tel.low_order_share_pct}%`;
+      $("sigLoss").innerHTML = tel.high_order_loss_pct === null ? `<span class="pill warn">WARMING UP</span>` : `${esc(tel.high_order_loss_pct)}%`;
+      $("sigThp").innerHTML = tel.thp_demand_score === null ? `<span class="pill missing">UNAVAILABLE</span>` : `<span class="pill ok">${esc(tel.thp_demand_score)}</span>`;
+      $("sigCost").innerHTML = tel.compaction_cost_score === null ? `<span class="pill missing">UNAVAILABLE</span>` : `<span class="pill ok">${esc(tel.compaction_cost_score)}</span>`;
+
+      const modeClass = ["LOW", "MEDIUM", "HIGH"].includes(pol.mode) ? `mode-${esc(pol.mode)}` : "info";
+      $("polMode").innerHTML = `<span class="pill ${modeClass}">${esc(pol.mode)}</span>`;
+      $("polState").textContent = `${pol.state} (streak ${pol.transition_streak})`;
+      $("polReason").textContent = pol.reason;
+
+      // Highlight active stage in architecture strip
+      ["arch1", "arch2", "arch3", "arch4", "arch5"].forEach(id => $(id).classList.remove("lit"));
+      if (isReady) {
+        $("arch1").classList.add("lit");
+        $("arch2").classList.add("lit");
+        $("arch3").classList.add("lit");
+        if (pol.state === "TRANSITION_PENDING" || pol.state === "MODE_CHANGED") $("arch4").classList.add("lit");
+        if (isSim && (pd.actuator_status === "SIM_APPLIED" || pd.actuator_status === "SIM_COOLDOWN")) $("arch5").classList.add("lit");
+      }
+
+      // dwell dots, pending mode, cost brake, actuator
+      const need = pd.min_dwell_samples || 3, got = pd.dwell_progress || 0;
+      $("dwellDots").innerHTML = Array.from({ length: need }, (_, i) => `<span class="${i < got ? "on" : ""}"></span>`).join("");
+      $("dwellText").textContent = pd.pending_mode ? `${got}/${need} samples toward ${pd.pending_mode}` : "no transition pending";
+      $("brakeBadge").innerHTML = tel.compaction_cost_score === null
+        ? `<span class="pill missing">NO COST SIGNAL</span>`
+        : (pd.cost_brake_active
+            ? `<span class="pill warn">ACTIVE (cost ${esc(tel.compaction_cost_score)} ≥ ${esc(pd.cost_brake_threshold)}) — capped at MEDIUM</span>`
+            : `<span class="pill ok">inactive (cost ${esc(tel.compaction_cost_score)} &lt; ${esc(pd.cost_brake_threshold)})</span>`);
+      if (isSim) {
+        const actClass = pd.actuator_status === "SIM_APPLIED" ? "ok" : (pd.actuator_status === "SIM_COOLDOWN" ? "warn" : "info");
+        $("actBadge").className = `pill ${actClass}`;
+        $("actBadge").textContent = `${pd.actuator_status} (sysctl=${pd.actuator_value ?? "--"})`;
+      } else {
+        $("actBadge").className = "pill info";
+        $("actBadge").textContent = "V6 OBSERVATION ONLY";
+      }
+
+      const bKey = JSON.stringify(tel.free_blocks_by_order);
+      if (bKey !== lastBuddyKey) { lastBuddyKey = bKey; renderBuddyChart(tel.free_blocks_by_order); }
+      liveData = (data.live_history || []).map(normLive);
+      if (isSim && data.simulation) renderSimDetails(data.simulation);
+      const lKey = `${dataMode}:${liveData.length}:${liveData.length ? liveData[liveData.length - 1].t : ""}:${$("windowSelect").value}`;
+      if ($("monitorSelect").value === "live" && lKey !== lastLiveKey) { lastLiveKey = lKey; drawLive(); }
+    }
+
+    function renderSimDetails(sim) {
+      simRunning = Boolean(sim.running);
+      $("simPlayBtn").textContent = simRunning ? "Pause" : "Play";
+      $("simScenario").value = sim.scenario;
+      $("simPolicy").value = sim.policy_name;
+      $("simSpeedSelect").value = String(sim.speed || 1);
+      $("simPhaseLine").innerHTML =
+        `<strong>${esc(sim.phase_name)}</strong> &nbsp;|&nbsp; Tick: <code>${esc(sim.tick)}</code> &nbsp;|&nbsp; Sim Time: <code>${esc(sim.sim_time_s)}s</code> &nbsp;|&nbsp; ` +
+        `Drivers: pressure=${esc(sim.drivers.pressure_pct)}%, frag=${esc(sim.drivers.frag_intensity)}%, thp=${esc(sim.drivers.thp_demand)}, unmovable=${esc(sim.drivers.unmovable_ratio)}`;
+
+      const m = sim.metrics, b = sim.baseline_comparison;
+      const dBlocks = (liveData.length ? liveData[liveData.length - 1].b : 0) - b.high_order_blocks;
+      const dThp = (m.thp_success_rate_pct - b.thp_success_rate_pct).toFixed(1);
+      const dLat = (m.alloc_latency_ms - b.alloc_latency_ms).toFixed(1);
+      const fmtDelta = (val, goodPositive, unit = "") => {
+        const num = Number(val);
+        if (num === 0) return `<span class="tiny">0${unit} vs Static-20</span>`;
+        const isGood = goodPositive ? num > 0 : num < 0;
+        const sign = num > 0 ? "+" : "";
+        return `<span class="${isGood ? "delta-up" : "delta-down"}">${sign}${val}${unit} vs Static-20</span>`;
+      };
+      $("simComparisonStrip").innerHTML = [
+        `<div class="kpi-box"><div class="k-label">Simulated sysctl</div><div class="k-val">${esc(sim.proactiveness)} <span class="tiny">/ 80 max</span></div><div class="k-sub">Writes: ${esc(m.kernel_writes)} | Mode changes: ${esc(m.mode_changes)}</div></div>`,
+        `<div class="kpi-box"><div class="k-label">Order-9+ vs Static-20</div><div class="k-val">${esc(liveData.length ? liveData[liveData.length - 1].b : "--")} <span class="tiny">vs ${esc(b.high_order_blocks)}</span></div><div class="k-sub">${fmtDelta(dBlocks, true, " blocks")}</div></div>`,
+        `<div class="kpi-box"><div class="k-label">THP Success Rate</div><div class="k-val">${esc(m.thp_success_rate_pct)}% <span class="tiny">(avg ${esc(m.cum_thp_success_rate_pct)}%)</span></div><div class="k-sub">${fmtDelta(dThp, true, "%")}</div></div>`,
+        `<div class="kpi-box"><div class="k-label">THP Alloc Latency</div><div class="k-val">${esc(m.alloc_latency_ms)} ms <span class="tiny">vs ${esc(b.alloc_latency_ms)} ms</span></div><div class="k-sub">${fmtDelta(dLat, false, " ms")}</div></div>`,
+        `<div class="kpi-box"><div class="k-label">Stalls &amp; Compaction CPU</div><div class="k-val">${esc(m.compact_stalls_total)} stalls · ${esc(m.compaction_cpu_total_s)}s</div><div class="k-sub">Static-20: ${esc(b.compact_stalls_total)} stalls · ${esc(b.compaction_cpu_total_s)}s</div></div>`,
+      ].join("");
+
+      $("simDecisionLog").innerHTML = (sim.decision_log || []).map(ev =>
+        `<div class="sim-log-item"><span class="tiny">[t=${esc(ev.tick)}]</span><span class="pill info">${esc(ev.kind)}</span><span>${esc(ev.message)}</span></div>`
+      ).join("") || `<div class="tiny">No events yet.</div>`;
+    }
+
+    async function refreshOverview() {
+      if (isRefreshing || (dataMode === "sim" && simControlPending)) return;
+      isRefreshing = true;
+      const requestedMode = dataMode, generation = simGeneration, view = viewGeneration;
+      const t0 = performance.now();
+      try {
+        const url = dataMode === "sim" ? "/api/sim/state?advance=1" : "/api/overview";
+        const res = await fetch(url);
+        const data = await res.json();
+        const dt = Math.round(performance.now() - t0);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (view === viewGeneration && requestedMode === dataMode && (requestedMode !== "sim" || generation === simGeneration)) renderTelemetryPayload(data, dt);
+        return data;
+      } catch (err) {
+        if (view === viewGeneration) $("pollStatus").textContent = "Connection unavailable";
+        return null;
+      } finally { isRefreshing = false; }
+    }
+
+    function sendSimControl(payload) {
+      simControlQueue = simControlQueue.then(() => performSimControl(payload));
+      return simControlQueue;
+    }
+
+    async function performSimControl(payload) {
+      simControlPending = true;
+      simGeneration++;
+      const view = viewGeneration;
+      const t0 = performance.now();
+      try {
+      const res = await fetch("/api/sim/control", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Simulator control failed");
+      const dt = Math.round(performance.now() - t0);
+      if (dataMode === "sim" && view === viewGeneration) renderTelemetryPayload(data, dt);
+      return data;
+      } catch (err) {
+        $("simPhaseLine").textContent = `Simulator control failed: ${err.message}`;
+      } finally { simControlPending = false; }
+    }
+
+    function setDataMode(mode) {
+      viewGeneration++;
+      dataMode = mode;
+      $("modeLiveBtn").classList.toggle("active", mode === "live");
+      $("modeSimBtn").classList.toggle("active", mode === "sim");
+      $("simPanel").classList.toggle("hidden", mode !== "sim");
+      $("liveVerification").classList.toggle("hidden", mode !== "live");
+      $("liveController").classList.toggle("hidden", mode !== "live");
+      $("refreshBtn").textContent = mode === "sim" ? "Step Now" : "Sample Now";
+      if (mode === "sim") $("autoPoll").checked = true;
+      updateSourceBadge();
+      lastBuddyKey = "";
+      lastLiveKey = "";
+      restartPollTimer();
+      refreshImmediate();
+    }
+
+    async function refreshImmediate() {
+      const view = viewGeneration;
+      if (dataMode === "sim") {
+        const t0 = performance.now();
+        try {
+          const res = await fetch("/api/sim/state");
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          if (view === viewGeneration && !simControlPending) renderTelemetryPayload(data, Math.round(performance.now() - t0));
+        } catch (_) { if (view === viewGeneration) $("pollStatus").textContent = "Connection unavailable"; }
+      } else {
+        if (isRefreshing) { setTimeout(() => { if (view === viewGeneration) refreshImmediate(); }, 100); return; }
+        await refreshOverview();
+      }
+    }
+
+    function restartPollTimer() {
+      if (pollTimer) clearInterval(pollTimer);
+      const ms = dataMode === "sim" ? 1500 : 5000;
+      pollTimer = setInterval(() => {
+        if ($("autoPoll").checked && !document.hidden) {
+          if (dataMode === "sim" && !simRunning) return;
+          refreshOverview();
+        }
+      }, ms);
+    }
+
+    // ---------- Paired panel ----------
+    const ARM_COLOR = { "static-0": "#94a3b8", "static-default": "#38bdf8", "static-80": "#22c55e", "adaptive": "#f59e0b", "adaptive-v7": "#a855f7" };
+    function whiskerBars(title, arms, metric, scaleMax, unit, mult, decimals = 0) {
+      let out = `<div class="tiny" style="margin-top:8px"><b>${esc(title)}</b></div>`;
+      Object.entries(arms).forEach(([arm, a]) => {
+        const m = a[metric];
+        if (!m) { out += `<div class="bar-row"><span>${esc(arm)}</span><span class="tiny">no data</span><span></span></div>`; return; }
+        const pct = (v) => Math.min(100, (v * mult / Math.max(scaleMax, 1e-6)) * 100);
+        out += `<div class="bar-row"><span>${esc(arm)}</span><div class="bar-track">
+          <div class="bar-fill" style="width:${pct(m.median)}%;background:${ARM_COLOR[arm] || "#38bdf8"}"></div>
+          <div class="bar-whisker" style="left:${pct(m.minimum)}%;width:${Math.max(0, pct(m.maximum) - pct(m.minimum))}%"></div>
+          <div class="bar-cap" style="left:${pct(m.minimum)}%"></div><div class="bar-cap" style="left:${pct(m.maximum)}%"></div></div>
+          <span>${(m.median * mult).toFixed(unit === "%" ? 1 : decimals)}${unit}</span></div>`;
+      });
+      return out;
+    }
+
+    async function loadPaired() {
+      const data = await getJSON("/api/analysis/paired");
+      const rep = (data.reports || []).slice(-1)[0];
+      if (!rep) {
+        $("pairedMeta").textContent = "No paired_trials_*.json found. Run: sudo python3 src/run_paired_trials.py --pairs 8 --mixed --min-change-interval-seconds 10 --execute --apply (see docs/RUN_ON_VM.md).";
+        $("pairedHighlights").innerHTML = "";
+        $("pairedBody").innerHTML = `<tr><td colspan="6">No paired trial data yet.</td></tr>`;
+        $("pairedBars").innerHTML = ""; $("pairedTests").innerHTML = ""; $("pairedCaveats").innerHTML = "";
+        return;
+      }
+      const activeArms = Object.entries(rep.arms).filter(([, a]) => a.trial_count > 0);
+      const visibleArms = Object.fromEntries(activeArms);
+      $("pairedTitle").textContent = `${activeArms.length}-Arm Paired Evaluation (${esc(rep.workload_mode || "stress")})`;
+      $("pairedMeta").innerHTML = `<code>${esc(rep.file)}</code> — ${esc(rep.pairs)} pairs/arm, workload=${esc(rep.workload_mode)}${rep.stress_fraction ? " @" + esc(rep.stress_fraction) : ""}${rep.low_floor !== null && rep.low_floor !== undefined ? ", v7 low-floor=" + esc(rep.low_floor) : ""}, cooldown ${esc(rep.min_change_interval_seconds)} s, kernel ${esc(rep.kernel_release)}, initial proactiveness ${esc(rep.initial_compaction_proactiveness)}. Bars show median; whiskers show min–max.`;
+      const bestLat = activeArms.filter(([, a]) => a.latency_ms).sort((x, y) => x[1].latency_ms.median - y[1].latency_ms.median)[0];
+      const bestCpu = activeArms.filter(([, a]) => a.compaction_cpu_seconds).sort((x, y) => x[1].compaction_cpu_seconds.median - y[1].compaction_cpu_seconds.median)[0];
+      const holmSig = (rep.tests || []).filter(t => t.significant_holm_0_05).length;
+      $("pairedHighlights").innerHTML = [
+        `<div class="kpi-box"><div class="k-label">Lowest Latency</div><div class="k-val">${bestLat ? `${esc(bestLat[0])} (${bestLat[1].latency_ms.median.toFixed(1)} ms)` : "n/a"}</div><div class="k-sub">Median THP fault latency</div></div>`,
+        `<div class="kpi-box"><div class="k-label">Lowest Compaction CPU</div><div class="k-val">${bestCpu ? `${esc(bestCpu[0])} (${bestCpu[1].compaction_cpu_seconds.median.toFixed(3)} s)` : "n/a"}</div><div class="k-sub">Controller + kcompactd</div></div>`,
+        `<div class="kpi-box"><div class="k-label">Holm Significant</div><div class="k-val">${holmSig} / ${(rep.tests || []).length}</div><div class="k-sub">Adjusted p &lt; 0.05</div></div>`,
+      ].join("");
+      const warn = [];
+      if ((rep.missing_arms || []).length) {
+        warn.push(`<div class="banner warn"><span><strong>Incomplete evaluation:</strong> this recorded report has no trial data for <code>${esc(rep.missing_arms.join(", "))}</code>. It is shown as a ${activeArms.length}-arm result; run a new five-arm trial set to compare V7.</span></div>`);
+      }
+      (rep.warnings || []).forEach(w => warn.push(`<div class="banner warn">${esc(w)}</div>`));
+      $("pairedWarn").innerHTML = warn.join("");
+      $("pairedBody").innerHTML = activeArms.map(([arm, a]) => {
+        const lat = a.latency_ms, thp = a.thp_success_rate, cpu = a.compaction_cpu_seconds;
+        return `<tr><td>${esc(arm)}</td><td>${a.trial_count}</td><td>${thp ? (thp.median * 100).toFixed(1) + "%" : "n/a"}</td>
+          <td>${lat ? `${lat.median.toFixed(1)} (${lat.minimum.toFixed(0)}–${lat.maximum.toFixed(0)})` : "n/a"}</td>
+          <td>${fmt(a.total_compact_stalls)}</td><td>${cpu ? cpu.median.toFixed(3) : "n/a"}</td></tr>`;
+      }).join("");
+      const latMax = Math.max(...Object.values(visibleArms).map(a => a.latency_ms ? a.latency_ms.maximum : 0), 1);
+      const cpuMax = Math.max(...Object.values(visibleArms).map(a => a.compaction_cpu_seconds ? a.compaction_cpu_seconds.maximum : 0), 0.01);
+      $("pairedBars").innerHTML =
+        whiskerBars("THP success rate", visibleArms, "thp_success_rate", 100, "%", 100) +
+        whiskerBars("THP allocation latency (ms, lower is better)", visibleArms, "latency_ms", latMax, " ms", 1) +
+        whiskerBars("Compaction CPU (s, lower is better)", visibleArms, "compaction_cpu_seconds", cpuMax, " s", 1, 3);
+      const names = { latency_ms: "THP latency", thp_success_rate: "THP success rate", compaction_cpu_seconds: "Compaction CPU" };
+      $("pairedTests").innerHTML = rep.tests.map(t => {
+        const ci = (t.median_diff !== null && t.median_diff !== undefined)
+          ? `${t.median_diff.toFixed(3)} [${t.ci_95_low.toFixed(3)}, ${t.ci_95_high.toFixed(3)}]`
+          : "n/a";
+        const pill = t.significant_holm_0_05
+          ? `<span class="pill ok">Holm p&lt;0.05</span>`
+          : (t.significant_at_0_05 ? `<span class="pill warn">raw p&lt;0.05</span>` : `<span class="pill info">n.s.</span>`);
+        return `<tr><td>${esc(t.arm)}</td><td>${esc(names[t.metric] || t.metric)}</td><td>${t.n_pairs}${t.skipped_pairs ? ` (+${t.skipped_pairs} skipped)` : ""}</td><td>${esc(ci)}</td><td>${esc(t.rank_biserial ?? "n/a")}</td><td>${esc(t.p_value)}</td><td>${esc(t.p_adjusted_holm ?? "n/a")}</td><td>${pill}</td></tr>`;
+      }).join("");
+      $("pairedCaveats").innerHTML = (rep.caveats || []).map(c => `<li>${esc(c)}</li>`).join("");
+    }
+
+    // ---------- Logs ----------
+    function renderWorkloads() {
+      const shown = showAllWorkloads ? workloadRecords : workloadRecords.slice(0, 6);
+      $("workloadBody").innerHTML = workloadRecords.length ? shown.map(w => {
+        const c = w.configuration || {}, d = w.vmstat_deltas || {};
+        const size = c.frag_mib !== undefined ? `${esc(w.mode || "stress")} ${esc(c.frag_mib)} / ${esc(c.thp_mib ?? "?")} MiB` : `${esc(c.total_mib ?? "?")} / ${esc(c.thp_mib ?? "?")} MiB`;
+        return `<tr><td>${esc(w.file)}</td><td>${size}</td><td><strong>${fmt(w.thp_allocation_latency_ms, " ms")}</strong></td><td>${fmt(w.total_duration_seconds, " s")}</td><td>${esc(d.thp_fault_alloc ?? "n/a")}</td><td>${esc(d.thp_fault_fallback ?? "n/a")}</td><td>${esc(d.compact_stall ?? "n/a")}</td></tr>`;
+      }).join("") : `<tr><td colspan="7">No fragmentation workload logs found yet.</td></tr>`;
+      const toggle = $("toggleWorkloadsBtn");
+      toggle.classList.toggle("hidden", workloadRecords.length <= 6);
+      toggle.textContent = showAllWorkloads ? "Show fewer records" : `Show all ${workloadRecords.length} records`;
+    }
+
+    async function loadLogsAndAnalyses() {
+      const [logs, work, ctrl, thp, audit] = await Promise.all([
+        getJSON("/api/logs"), getJSON("/api/analysis/workloads"), getJSON("/api/analysis/controlled"),
+        getJSON("/api/analysis/thp"), getJSON("/api/analysis/audit"),
+      ]);
+      const sel = $("monitorSelect");
+      const keep = sel.value;
+      sel.innerHTML = `<option value="live">Live Session Buffer</option>`;
+      logs.monitor.slice().reverse().forEach(name => {
+        const opt = document.createElement("option");
+        opt.value = name; opt.textContent = name;
+        sel.appendChild(opt);
+      });
+      if ([...sel.options].some(o => o.value === keep)) sel.value = keep;
+
+      workloadRecords = (work.workloads || []).slice().reverse();
+      renderWorkloads();
+
+      $("ctrlBody").innerHTML = ctrl.runs.length ? ctrl.runs.map(r => {
+        const b = r.phases.BASELINE?.metrics?.blocks_at_or_above_order_9?.median ?? "--";
+        const w = r.phases.WORKLOAD?.metrics?.blocks_at_or_above_order_9?.median ?? "--";
+        const rec = r.phases.RECOVERY?.metrics?.blocks_at_or_above_order_9?.median ?? "--";
+        const d = r.workload_vs_baseline_pct?.blocks_at_or_above_order_9;
+        const dStr = d === null || d === undefined ? "n/a" : `${d.toFixed(2)}%`;
+        return `<tr><td>${esc(r.file_name)}</td><td><span class="pill ${r.scope === "all_zones" ? "ok" : "warn"}">${esc(r.scope)}</span></td><td>${esc(b)}</td><td>${esc(w)}</td><td>${esc(rec)}</td><td>${dStr}</td></tr>`;
+      }).join("") : `<tr><td colspan="6">No controlled experiment logs found.</td></tr>`;
+
+      const thpRows = [];
+      (thp.groups || []).forEach(g => {
+        Object.entries(g.metrics || {}).forEach(([metric, info]) => {
+          thpRows.push(`<tr><td>${esc(g.configuration.size_mib)} MiB / ${esc(g.configuration.hold_seconds)}s</td><td>${esc(g.run_count)}</td><td>${esc(metric)}</td><td>${esc(info.ordinary ? info.ordinary.median : "n/a")}</td><td>${esc(info.thp ? info.thp.median : "n/a")}</td></tr>`);
+        });
+      });
+      $("thpBody").innerHTML = thpRows.length ? thpRows.join("") : `<tr><td colspan="5">No paired THP logs found.</td></tr>`;
+
+      $("auditBody").innerHTML = audit.audits.length ? audit.audits.map(a => {
+        const ov = a.overall || {}, fo = ov.thp_fault_outcomes || {}, ca = ov.global_compaction_activity || {};
+        return `<tr><td>${esc(a.file)}</td><td>${esc(a.interval_count)}</td><td>${esc(fo.successful_allocations ?? "n/a")}</td><td>${esc(fo.fallback_rate_pct ?? "n/a")}</td><td>${esc(ca.stall_events_per_second ?? "n/a")}</td><td>${esc(a.kernel_interfaces_written)}</td></tr>`;
+      }).join("") : `<tr><td colspan="6">No signal audit logs found.</td></tr>`;
+    }
+
+    // ---------- Wiring ----------
+    let controllerBusy = false;
+    async function updateController() {
+      try {
+        const response = await fetch("/api/controller/status");
+        if (!response.ok) throw new Error("status unavailable");
+        const data = await response.json(), sample = data.last_sample;
+        if (!controllerBusy) {
+          $("controllerStart").disabled = data.running || !data.privileged;
+          $("controllerStop").disabled = !data.running;
+        }
+        const state = data.running ? "Running" : (data.started ? (data.restored === true ? "Stopped · original setting restored" : data.restored === false ? "Stopped · restoration not confirmed" : `Stopped (exit ${data.exit_code})`) : "Stopped");
+        $("controllerStatus").textContent = `${state} · actual kernel setting: ${data.kernel_value ?? "unavailable"} · ${sample ? `V7 score: ${sample.score || "unavailable"} · mode: ${sample.mode || "unavailable"} · state: ${sample.state || "unavailable"} · actuator: ${sample.actuator_status || "unavailable"}` : (data.running ? "Waiting for the first controller sample" : "No current controller sample")}`;
+        $("controllerHint").textContent = data.privileged ? "The controller stays blocked when required signals are missing. The main telemetry score is a separate shadow policy." : "To enable the controls, restart the dashboard with sudo in Ubuntu.";
+      } catch (_) { $("controllerStatus").textContent = "Controller status unavailable"; }
+    }
+    async function controlLiveController(action) {
+      if (controllerBusy) return;
+      if (action === "start" && !confirm("Start the real V7 controller? It may change vm.compaction_proactiveness for up to five minutes and restores the starting value on exit.")) return;
+      controllerBusy = true;
+      $("controllerStart").disabled = true;
+      $("controllerStop").disabled = true;
+      try {
+        const response = await fetch(`/api/controller/${action}`, {method:"POST", headers:{"Content-Type":"application/json"}, body:"{}"});
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Controller request failed");
+        controllerBusy = false;
+        await updateController();
+      } catch (error) {
+        controllerBusy = false;
+        await updateController();
+        $("controllerHint").textContent = error.message;
+      }
+    }
+    $("controllerStart").addEventListener("click", () => controlLiveController("start"));
+    $("controllerStop").addEventListener("click", () => controlLiveController("stop"));
+    updateController();
+    setInterval(updateController, 3000);
+    async function updateVerification() {
+      try {
+        const res = await fetch("/api/verification/status");
+        const data = await res.json();
+        $("startVerification").disabled = data.status === "running";
+        $("verificationStatus").textContent = verificationError || (data.status === "running" ? "Running · watch the live telemetry trend below" : data.status === "completed" ? "Completed · the workload has released its memory" : data.status === "failed" ? `Workload failed (exit ${data.exit_code})` : "Ready · 512 MiB workload + 128 MiB THP · 90-second hold");
+      } catch (_) { $("verificationStatus").textContent = "Unable to load workload status"; }
+    }
+    $("startVerification").addEventListener("click", async () => {
+      if (!confirm("Start a real 512 MiB memory workload and 128 MiB THP allocation for a 90-second hold?")) return;
+      verificationError = "";
+      $("startVerification").disabled = true;
+      try {
+        const res = await fetch("/api/verification/start", {method: "POST", headers: {"Content-Type": "application/json"}, body: "{}"});
+        const data = await res.json();
+        if (!res.ok) { verificationError = data.error || "Unable to start workload"; $("verificationStatus").textContent = verificationError; $("startVerification").disabled = false; return; }
+        $("autoPoll").checked = true;
+        $("monitorSelect").value = "live";
+        $("windowSelect").disabled = false;
+        updateSourceBadge();
+        await updateVerification();
+      } catch (_) { verificationError = "Unable to start workload"; $("verificationStatus").textContent = verificationError; $("startVerification").disabled = false; }
+    });
+    updateVerification();
+    setInterval(updateVerification, 3000);
+    $("modeLiveBtn").addEventListener("click", () => setDataMode("live"));
+    $("modeSimBtn").addEventListener("click", () => setDataMode("sim"));
+    $("refreshBtn").addEventListener("click", () => dataMode === "sim" ? sendSimControl({ action: "step", steps: 1 }) : refreshOverview());
+    $("printBtn").addEventListener("click", () => window.print());
+    $("reloadLogsBtn").addEventListener("click", () => { loadLogsAndAnalyses(); loadPaired(); });
+    $("toggleWorkloadsBtn").addEventListener("click", () => { showAllWorkloads = !showAllWorkloads; renderWorkloads(); });
+    ["evaluation", "logs"].forEach(view => {
+      $(`${view}Tab`).addEventListener("click", () => {
+        $("evaluationTab").classList.toggle("active", view === "evaluation");
+        $("logsTab").classList.toggle("active", view === "logs");
+        $("evaluationPanel").classList.toggle("hidden", view !== "evaluation");
+        $("logsPanel").classList.toggle("hidden", view !== "logs");
+      });
+    });
+    $("windowSelect").addEventListener("change", () => { if ($("monitorSelect").value === "live") { lastLiveKey = ""; drawLive(); } });
+
+    $("simPlayBtn").addEventListener("click", () => sendSimControl({ action: simRunning ? "pause" : "start" }));
+    $("simStepBtn").addEventListener("click", () => sendSimControl({ action: "step", steps: 1 }));
+    $("simStep5Btn").addEventListener("click", () => sendSimControl({ action: "step", steps: 5 }));
+    $("simResetBtn").addEventListener("click", () => sendSimControl({ action: "reset" }));
+    $("simSpeedSelect").addEventListener("change", (e) => sendSimControl({ speed: Number(e.target.value) }));
+    $("simScenario").addEventListener("change", (e) => sendSimControl({ scenario: e.target.value, action: "step", steps: 1 }));
+    $("simPolicy").addEventListener("change", (e) => sendSimControl({ policy: e.target.value, action: "step", steps: 1 }));
+    $("injThpBtn").addEventListener("click", () => sendSimControl({ action: "inject", inject_kind: "thp_burst" }));
+    $("injCostBtn").addEventListener("click", () => sendSimControl({ action: "inject", inject_kind: "cost_spike" }));
+    $("injRecBtn").addEventListener("click", () => sendSimControl({ action: "inject", inject_kind: "recover" }));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target && ["INPUT", "SELECT", "TEXTAREA"].includes(e.target.tagName)) return;
+      if (e.key === "r" || e.key === "R") { dataMode === "sim" ? sendSimControl({ action: "step", steps: 1 }) : refreshOverview(); }
+      else if (e.code === "Space") { e.preventDefault(); $("autoPoll").checked = !$("autoPoll").checked; }
+    });
+    $("monitorSelect").addEventListener("change", async (e) => {
+      const strip = $("monitorSummary");
+      $("windowSelect").disabled = e.target.value !== "live";
+      updateSourceBadge();
+      if (e.target.value === "live") {
+        strip.innerHTML = `<span>Left axis 0–100: <b style="color:#38bdf8">Pressure %</b>, <b style="color:#f59e0b">V6 score</b> (dashed lines = hysteresis thresholds). Right axis: <b style="color:#22c55e">Order-9+ blocks</b>. Shading: MEDIUM / HIGH mode.</span>`;
+        drawLive();
+        return;
+      }
+      const res = await fetch(`/api/logs/monitor?file=${encodeURIComponent(e.target.value)}`);
+      const data = await res.json();
+      if (e.target.value !== data.file) return;
+      const rows = data.rows || [];
+      renderHistoryChart(rows.map(normLog));
+      const writes = rows.filter(r => r.kernel_interfaces_written).length;
+      const modes = [...new Set(rows.map(r => r.mode).filter(Boolean))].join(" → ");
+      const actVals = [...new Set(rows.map(r => r.actuator_value).filter(v => v !== null && v !== undefined))].join(", ") || "none";
+      const statuses = {};
+      rows.forEach(r => { if (r.actuator_status) statuses[r.actuator_status] = (statuses[r.actuator_status] || 0) + 1; });
+      const stText = Object.entries(statuses).map(([k, v]) => `${esc(k)}×${v}`).join(", ") || "n/a";
+      strip.innerHTML = `
+        <span><strong>Samples:</strong> ${rows.length}</span>
+        <span><strong>Modes:</strong> ${esc(modes || "n/a")}</span>
+        <span><strong>Kernel writes:</strong> ${writes}</span>
+        <span><strong>Sysctl values:</strong> ${esc(actVals)}</span>
+        <span><strong>Actuator status:</strong> ${stText}</span>`;
+    });
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        ["workloads", "controlled", "thp", "audit"].forEach(t => {
+          $(`tab-${t}`).classList.toggle("hidden", t !== btn.dataset.tab);
+        });
+      });
+    });
+
+    (async () => {
+      try { CONFIG = await getJSON("/api/config"); applyConfig(); } catch (e) { /* UI still works without config */ }
+      const overview = await refreshOverview();
+      loadLogsAndAnalyses();
+      loadPaired();
+      if (overview && overview.environment && overview.environment.system !== "Linux" && !overview.readiness.telemetry_ready) {
+        setDataMode("sim");
+      } else {
+        restartPollTimer();
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2586 @@
+{
+  "timestamp": "2026-11-26T14:00:24+00:00",
+  "system_info": {
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "ram_total_mib": 7785,
+    "swap_total_mib": 2048,
+    "thp_enabled": "always [madvise] never",
+    "thp_defrag": "always defer defer+madvise [madvise] never"
+  },
+  "thp_enabled": "always [madvise] never",
+  "thp_defrag": "always defer defer+madvise [madvise] never",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2",
+  "ram_total_mib": 7785,
+  "swap_total_mib": 2048,
+  "plan": {
+    "kernel_release": "6.18.58.1-microsoft-standard-WSL2",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "ram_total_mib": 7785,
+    "swap_total_mib": 2048,
+    "thp_enabled": "always [madvise] never",
+    "thp_defrag": "always defer defer+madvise [madvise] never",
+    "mem_available_mib": 7219,
+    "initial_compaction_proactiveness": 20,
+    "workload_mode": "mixed",
+    "workload_total_mib": 2048,
+    "workload_thp_mib": 512,
+    "stress_fraction": 0.6,
+    "quiet_seconds": 15.0,
+    "cycles": 1,
+    "low_floor": 20,
+    "min_change_interval_seconds": 10.0,
+    "monitor_duration_seconds": 43.0,
+    "equalized_interval_signals": true,
+    "reset_between_trials": true,
+    "drop_caches": false,
+    "schedule": [
+      [
+        0,
+        "static-0"
+      ],
+      [
+        0,
+        "static-default"
+      ],
+      [
+        0,
+        "static-80"
+      ],
+      [
+        0,
+        "adaptive"
+      ],
+      [
+        0,
+        "adaptive-v7"
+      ],
+      [
+        1,
+        "static-default"
+      ],
+      [
+        1,
+        "static-80"
+      ],
+      [
+        1,
+        "adaptive"
+      ],
+      [
+        1,
+        "adaptive-v7"
+      ],
+      [
+        1,
+        "static-0"
+      ],
+      [
+        2,
+        "static-80"
+      ],
+      [
+        2,
+        "adaptive"
+      ],
+      [
+        2,
+        "adaptive-v7"
+      ],
+      [
+        2,
+        "static-0"
+      ],
+      [
+        2,
+        "static-default"
+      ],
+      [
+        3,
+        "adaptive"
+      ],
+      [
+        3,
+        "adaptive-v7"
+      ],
+      [
+        3,
+        "static-0"
+      ],
+      [
+        3,
+        "static-default"
+      ],
+      [
+        3,
+        "static-80"
+      ],
+      [
+        4,
+        "adaptive-v7"
+      ],
+      [
+        4,
+        "static-0"
+      ],
+      [
+        4,
+        "static-default"
+      ],
+      [
+        4,
+        "static-80"
+      ],
+      [
+        4,
+        "adaptive"
+      ],
+      [
+        5,
+        "static-0"
+      ],
+      [
+        5,
+        "static-default"
+      ],
+      [
+        5,
+        "static-80"
+      ],
+      [
+        5,
+        "adaptive"
+      ],
+      [
+        5,
+        "adaptive-v7"
+      ],
+      [
+        6,
+        "static-default"
+      ],
+      [
+        6,
+        "static-80"
+      ],
+      [
+        6,
+        "adaptive"
+      ],
+      [
+        6,
+        "adaptive-v7"
+      ],
+      [
+        6,
+        "static-0"
+      ],
+      [
+        7,
+        "static-80"
+      ],
+      [
+        7,
+        "adaptive"
+      ],
+      [
+        7,
+        "adaptive-v7"
+      ],
+      [
+        7,
+        "static-0"
+      ],
+      [
+        7,
+        "static-default"
+      ]
+    ],
+    "apply_enabled": true
+  },
+  "trials": [
+    {
+      "pair_index": 0,
+      "trial_type": "static-0",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v6_observe_20261126_132612_221223_3181.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.1504,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1504,
+      "start_high_order_blocks": 1753,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_132612_221223_3181.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "LOW": 22
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.055,
+          "minimum": 7.69,
+          "maximum": 8.62
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1753.0,
+          "minimum": 1747.0,
+          "maximum": 1753.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.1,
+          "minimum": 2.92,
+          "maximum": 3.25
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 4.0,
+        "settled": true,
+        "start_high_order_blocks": 1753
+      }
+    },
+    {
+      "pair_index": 0,
+      "trial_type": "static-default",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v6_observe_20261126_132703_499333_3268.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.2095,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.2095,
+      "start_high_order_blocks": 1748,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_132703_499333_3268.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "LOW": 22
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.375,
+          "minimum": 8.33,
+          "maximum": 8.61
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1748.0,
+          "minimum": 1748.0,
+          "maximum": 1748.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.075,
+          "minimum": 3.07,
+          "maximum": 3.12
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1748
+      }
+    },
+    {
+      "pair_index": 0,
+      "trial_type": "static-80",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v6_observe_20261126_132754_732566_3303.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.187,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.187,
+      "start_high_order_blocks": 1750,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_132754_732566_3303.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "LOW": 22
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.36,
+          "minimum": 8.33,
+          "maximum": 8.48
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1750.0,
+          "minimum": 1750.0,
+          "maximum": 1750.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.07,
+          "minimum": 3.06,
+          "maximum": 3.09
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1750
+      }
+    },
+    {
+      "pair_index": 0,
+      "trial_type": "adaptive",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v6_observe_20261126_132845_946139_3356.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.1655,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1655,
+      "start_high_order_blocks": 1750,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_132845_946139_3356.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "MEDIUM": 6,
+          "LOW": 16
+        },
+        "mode_changes": 1,
+        "kernel_writes": 1,
+        "blocked_missing_samples": 4,
+        "actuator_values_observed": [
+          10.0,
+          20.0
+        ],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.325,
+          "minimum": 8.3,
+          "maximum": 8.58
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1750.0,
+          "minimum": 1750.0,
+          "maximum": 1750.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.06,
+          "minimum": 3.06,
+          "maximum": 3.11
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1750
+      }
+    },
+    {
+      "pair_index": 0,
+      "trial_type": "adaptive-v7",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v7_observe_20261126_132937_157607_3367.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.1433,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1433,
+      "start_high_order_blocks": 1750,
+      "monitor_summary": {
+        "file": "controller_v7_observe_20261126_132937_157607_3367.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "MEDIUM": 8,
+          "LOW": 14
+        },
+        "mode_changes": 1,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 4,
+        "actuator_values_observed": [
+          20.0
+        ],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.295,
+          "minimum": 8.28,
+          "maximum": 8.51
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1750.0,
+          "minimum": 1750.0,
+          "maximum": 1750.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.055,
+          "minimum": 3.05,
+          "maximum": 3.1
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1750
+      }
+    },
+    {
+      "pair_index": 1,
+      "trial_type": "static-default",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v6_observe_20261126_133028_372142_3369.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.16,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.16,
+      "start_high_order_blocks": 1750,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_133028_372142_3369.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "LOW": 22
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.36,
+          "minimum": 8.29,
+          "maximum": 8.5
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1750.0,
+          "minimum": 1750.0,
+          "maximum": 1750.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.07,
+          "minimum": 3.05,
+          "maximum": 3.09
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1750
+      }
+    },
+    {
+      "pair_index": 1,
+      "trial_type": "static-80",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v6_observe_20261126_133119_550827_3371.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.1304,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1304,
+      "start_high_order_blocks": 1750,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_133119_550827_3371.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "LOW": 22
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.415,
+          "minimum": 8.33,
+          "maximum": 8.54
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1750.0,
+          "minimum": 1750.0,
+          "maximum": 1750.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.07,
+          "minimum": 3.06,
+          "maximum": 3.1
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1750
+      }
+    },
+    {
+      "pair_index": 1,
+      "trial_type": "adaptive",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v6_observe_20261126_133210_775756_3374.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.155,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.155,
+      "start_high_order_blocks": 1750,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_133210_775756_3374.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "MEDIUM": 6,
+          "LOW": 16
+        },
+        "mode_changes": 1,
+        "kernel_writes": 1,
+        "blocked_missing_samples": 4,
+        "actuator_values_observed": [
+          10.0,
+          20.0
+        ],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.345,
+          "minimum": 8.3,
+          "maximum": 8.56
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1750.0,
+          "minimum": 1750.0,
+          "maximum": 1750.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.06,
+          "minimum": 3.05,
+          "maximum": 3.1
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1750
+      }
+    },
+    {
+      "pair_index": 1,
+      "trial_type": "adaptive-v7",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v7_observe_20261126_133301_949276_3376.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.1361,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1361,
+      "start_high_order_blocks": 1750,
+      "monitor_summary": {
+        "file": "controller_v7_observe_20261126_133301_949276_3376.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "MEDIUM": 8,
+          "LOW": 14
+        },
+        "mode_changes": 1,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 4,
+        "actuator_values_observed": [
+          20.0
+        ],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.29,
+          "minimum": 8.29,
+          "maximum": 8.52
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1750.0,
+          "minimum": 1750.0,
+          "maximum": 1750.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.05,
+          "minimum": 3.05,
+          "maximum": 3.09
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1750
+      }
+    },
+    {
+      "pair_index": 1,
+      "trial_type": "static-0",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v6_observe_20261126_133353_098709_3378.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.1268,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1268,
+      "start_high_order_blocks": 1750,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_133353_098709_3378.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "LOW": 22
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.34,
+          "minimum": 8.27,
+          "maximum": 8.49
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1750.0,
+          "minimum": 1750.0,
+          "maximum": 1750.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.06,
+          "minimum": 3.05,
+          "maximum": 3.09
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1750
+      }
+    },
+    {
+      "pair_index": 2,
+      "trial_type": "static-80",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v6_observe_20261126_133444_254141_3400.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.1661,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1661,
+      "start_high_order_blocks": 1750,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_133444_254141_3400.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "LOW": 22
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.37,
+          "minimum": 8.31,
+          "maximum": 8.53
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1750.0,
+          "minimum": 1750.0,
+          "maximum": 1750.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.075,
+          "minimum": 3.06,
+          "maximum": 3.1
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1750
+      }
+    },
+    {
+      "pair_index": 2,
+      "trial_type": "adaptive",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v6_observe_20261126_133535_448261_3405.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.1692,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1692,
+      "start_high_order_blocks": 1750,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_133535_448261_3405.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "MEDIUM": 6,
+          "LOW": 16
+        },
+        "mode_changes": 1,
+        "kernel_writes": 1,
+        "blocked_missing_samples": 4,
+        "actuator_values_observed": [
+          10.0,
+          20.0
+        ],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.335,
+          "minimum": 8.31,
+          "maximum": 8.55
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1750.0,
+          "minimum": 1750.0,
+          "maximum": 1750.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.065,
+          "minimum": 3.06,
+          "maximum": 3.1
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1750
+      }
+    },
+    {
+      "pair_index": 2,
+      "trial_type": "adaptive-v7",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v7_observe_20261126_133626_717266_3407.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.2206,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.2206,
+      "start_high_order_blocks": 1750,
+      "monitor_summary": {
+        "file": "controller_v7_observe_20261126_133626_717266_3407.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "MEDIUM": 8,
+          "LOW": 14
+        },
+        "mode_changes": 1,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 4,
+        "actuator_values_observed": [
+          20.0
+        ],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.34,
+          "minimum": 8.29,
+          "maximum": 8.52
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1750.0,
+          "minimum": 1750.0,
+          "maximum": 1750.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.06,
+          "minimum": 3.05,
+          "maximum": 3.1
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1750
+      }
+    },
+    {
+      "pair_index": 2,
+      "trial_type": "static-0",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v6_observe_20261126_133717_940227_3409.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.1783,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1783,
+      "start_high_order_blocks": 1750,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_133717_940227_3409.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "LOW": 22
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.37,
+          "minimum": 8.33,
+          "maximum": 8.46
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1750.0,
+          "minimum": 1749.0,
+          "maximum": 1750.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.07,
+          "minimum": 3.07,
+          "maximum": 3.11
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1750
+      }
+    },
+    {
+      "pair_index": 2,
+      "trial_type": "static-default",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v6_observe_20261126_133809_287067_3420.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.1543,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1543,
+      "start_high_order_blocks": 1750,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_133809_287067_3420.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "LOW": 22
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.345,
+          "minimum": 8.26,
+          "maximum": 8.5
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1750.0,
+          "minimum": 1750.0,
+          "maximum": 1750.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.07,
+          "minimum": 3.05,
+          "maximum": 3.1
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1750
+      }
+    },
+    {
+      "pair_index": 3,
+      "trial_type": "adaptive",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v6_observe_20261126_133900_458608_3422.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.152,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.152,
+      "start_high_order_blocks": 1750,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_133900_458608_3422.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "MEDIUM": 6,
+          "LOW": 16
+        },
+        "mode_changes": 1,
+        "kernel_writes": 1,
+        "blocked_missing_samples": 4,
+        "actuator_values_observed": [
+          10.0,
+          20.0
+        ],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.295,
+          "minimum": 8.28,
+          "maximum": 8.49
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1750.0,
+          "minimum": 1750.0,
+          "maximum": 1750.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.06,
+          "minimum": 3.06,
+          "maximum": 3.09
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1750
+      }
+    },
+    {
+      "pair_index": 3,
+      "trial_type": "adaptive-v7",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v7_observe_20261126_133951_665899_3424.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.1638,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1638,
+      "start_high_order_blocks": 1750,
+      "monitor_summary": {
+        "file": "controller_v7_observe_20261126_133951_665899_3424.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.03,
+        "mode_counts": {
+          "MEDIUM": 8,
+          "LOW": 14
+        },
+        "mode_changes": 1,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 4,
+        "actuator_values_observed": [
+          20.0
+        ],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.32,
+          "minimum": 8.27,
+          "maximum": 8.51
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1750.0,
+          "minimum": 1750.0,
+          "maximum": 1750.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.07,
+          "minimum": 3.06,
+          "maximum": 3.1
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1750
+      }
+    },
+    {
+      "pair_index": 3,
+      "trial_type": "static-0",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v6_observe_20261126_134042_862055_3426.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.1453,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1453,
+      "start_high_order_blocks": 1750,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_134042_862055_3426.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "LOW": 22
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.36,
+          "minimum": 8.28,
+          "maximum": 8.56
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1750.0,
+          "minimum": 1750.0,
+          "maximum": 1750.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.07,
+          "minimum": 3.06,
+          "maximum": 3.11
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1750
+      }
+    },
+    {
+      "pair_index": 3,
+      "trial_type": "static-default",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v6_observe_20261126_134134_037215_3428.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.1413,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1413,
+      "start_high_order_blocks": 1751,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_134134_037215_3428.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "LOW": 22
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.27,
+          "minimum": 8.27,
+          "maximum": 8.4
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1751.0,
+          "minimum": 1751.0,
+          "maximum": 1751.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.05,
+          "minimum": 3.05,
+          "maximum": 3.07
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1751
+      }
+    },
+    {
+      "pair_index": 3,
+      "trial_type": "static-80",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v6_observe_20261126_134225_223050_3455.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.1712,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1712,
+      "start_high_order_blocks": 1751,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_134225_223050_3455.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "LOW": 22
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.45,
+          "minimum": 8.34,
+          "maximum": 8.66
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1751.0,
+          "minimum": 1751.0,
+          "maximum": 1751.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.05,
+          "minimum": 3.04,
+          "maximum": 3.09
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1751
+      }
+    },
+    {
+      "pair_index": 4,
+      "trial_type": "adaptive-v7",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v7_observe_20261126_134316_482558_3459.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.2131,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.2131,
+      "start_high_order_blocks": 1751,
+      "monitor_summary": {
+        "file": "controller_v7_observe_20261126_134316_482558_3459.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "MEDIUM": 8,
+          "LOW": 14
+        },
+        "mode_changes": 1,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 4,
+        "actuator_values_observed": [
+          20.0
+        ],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.34,
+          "minimum": 8.29,
+          "maximum": 8.52
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1751.0,
+          "minimum": 1751.0,
+          "maximum": 1751.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.045,
+          "minimum": 3.03,
+          "maximum": 3.07
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1751
+      }
+    },
+    {
+      "pair_index": 4,
+      "trial_type": "static-0",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v6_observe_20261126_134407_720925_3461.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.1627,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1627,
+      "start_high_order_blocks": 1751,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_134407_720925_3461.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "LOW": 22
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.37,
+          "minimum": 8.33,
+          "maximum": 8.54
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1751.0,
+          "minimum": 1751.0,
+          "maximum": 1751.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.04,
+          "minimum": 3.04,
+          "maximum": 3.07
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1751
+      }
+    },
+    {
+      "pair_index": 4,
+      "trial_type": "static-default",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v6_observe_20261126_134458_892022_3463.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.1512,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1512,
+      "start_high_order_blocks": 1751,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_134458_892022_3463.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "LOW": 22
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.335,
+          "minimum": 8.32,
+          "maximum": 8.55
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1751.0,
+          "minimum": 1751.0,
+          "maximum": 1751.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.04,
+          "minimum": 3.03,
+          "maximum": 3.08
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1751
+      }
+    },
+    {
+      "pair_index": 4,
+      "trial_type": "static-80",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v6_observe_20261126_134550_088133_3469.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.1408,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1408,
+      "start_high_order_blocks": 1751,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_134550_088133_3469.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "LOW": 22
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.445,
+          "minimum": 8.36,
+          "maximum": 8.65
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1751.0,
+          "minimum": 1751.0,
+          "maximum": 1751.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.05,
+          "minimum": 3.04,
+          "maximum": 3.09
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1751
+      }
+    },
+    {
+      "pair_index": 4,
+      "trial_type": "adaptive",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v6_observe_20261126_134641_273372_3471.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.1285,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1285,
+      "start_high_order_blocks": 1751,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_134641_273372_3471.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "MEDIUM": 6,
+          "LOW": 16
+        },
+        "mode_changes": 1,
+        "kernel_writes": 1,
+        "blocked_missing_samples": 4,
+        "actuator_values_observed": [
+          10.0,
+          20.0
+        ],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.385,
+          "minimum": 8.34,
+          "maximum": 8.56
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1751.0,
+          "minimum": 1751.0,
+          "maximum": 1751.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.05,
+          "minimum": 3.03,
+          "maximum": 3.08
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1751
+      }
+    },
+    {
+      "pair_index": 5,
+      "trial_type": "static-0",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v6_observe_20261126_134732_502545_3474.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.1825,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1825,
+      "start_high_order_blocks": 1751,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_134732_502545_3474.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.03,
+        "mode_counts": {
+          "LOW": 22
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.46,
+          "minimum": 8.26,
+          "maximum": 8.59
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1751.0,
+          "minimum": 1751.0,
+          "maximum": 1751.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.05,
+          "minimum": 3.02,
+          "maximum": 3.09
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1751
+      }
+    },
+    {
+      "pair_index": 5,
+      "trial_type": "static-default",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v6_observe_20261126_134835_352618_3487.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.1711,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1711,
+      "start_high_order_blocks": 1751,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_134835_352618_3487.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "LOW": 22
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.235,
+          "minimum": 8.19,
+          "maximum": 8.38
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1751.0,
+          "minimum": 1751.0,
+          "maximum": 1751.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.01,
+          "minimum": 3.0,
+          "maximum": 3.04
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1751
+      }
+    },
+    {
+      "pair_index": 5,
+      "trial_type": "static-80",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v6_observe_20261126_134926_541250_3490.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.172,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.172,
+      "start_high_order_blocks": 1751,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_134926_541250_3490.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "LOW": 22
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.22,
+          "minimum": 8.18,
+          "maximum": 8.43
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1751.0,
+          "minimum": 1751.0,
+          "maximum": 1751.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.005,
+          "minimum": 3.0,
+          "maximum": 3.05
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1751
+      }
+    },
+    {
+      "pair_index": 5,
+      "trial_type": "adaptive",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v6_observe_20261126_135017_789975_3492.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.1915,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1915,
+      "start_high_order_blocks": 1751,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_135017_789975_3492.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "MEDIUM": 6,
+          "LOW": 16
+        },
+        "mode_changes": 1,
+        "kernel_writes": 1,
+        "blocked_missing_samples": 4,
+        "actuator_values_observed": [
+          10.0,
+          20.0
+        ],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.185,
+          "minimum": 8.15,
+          "maximum": 8.39
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1751.0,
+          "minimum": 1751.0,
+          "maximum": 1751.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.005,
+          "minimum": 3.0,
+          "maximum": 3.04
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1751
+      }
+    },
+    {
+      "pair_index": 5,
+      "trial_type": "adaptive-v7",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v7_observe_20261126_135109_020732_3494.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.2015,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.2015,
+      "start_high_order_blocks": 1751,
+      "monitor_summary": {
+        "file": "controller_v7_observe_20261126_135109_020732_3494.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.01,
+        "mode_counts": {
+          "MEDIUM": 8,
+          "LOW": 14
+        },
+        "mode_changes": 1,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 4,
+        "actuator_values_observed": [
+          20.0
+        ],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.235,
+          "minimum": 8.17,
+          "maximum": 8.4
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1751.0,
+          "minimum": 1751.0,
+          "maximum": 1751.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.015,
+          "minimum": 3.0,
+          "maximum": 3.04
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1751
+      }
+    },
+    {
+      "pair_index": 6,
+      "trial_type": "static-default",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v6_observe_20261126_135200_264619_3496.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.1603,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1603,
+      "start_high_order_blocks": 1751,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_135200_264619_3496.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "LOW": 22
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.285,
+          "minimum": 8.19,
+          "maximum": 8.5
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1751.0,
+          "minimum": 1751.0,
+          "maximum": 1751.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.02,
+          "minimum": 3.0,
+          "maximum": 3.06
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1751
+      }
+    },
+    {
+      "pair_index": 6,
+      "trial_type": "static-80",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v6_observe_20261126_135251_437664_3499.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.1586,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1586,
+      "start_high_order_blocks": 1751,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_135251_437664_3499.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "LOW": 22
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.26,
+          "minimum": 8.18,
+          "maximum": 8.41
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1751.0,
+          "minimum": 1751.0,
+          "maximum": 1751.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.015,
+          "minimum": 3.0,
+          "maximum": 3.05
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1751
+      }
+    },
+    {
+      "pair_index": 6,
+      "trial_type": "adaptive",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v6_observe_20261126_135342_675291_3504.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.1901,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1901,
+      "start_high_order_blocks": 1751,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_135342_675291_3504.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "MEDIUM": 6,
+          "LOW": 16
+        },
+        "mode_changes": 1,
+        "kernel_writes": 1,
+        "blocked_missing_samples": 4,
+        "actuator_values_observed": [
+          10.0,
+          20.0
+        ],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.16,
+          "minimum": 8.14,
+          "maximum": 8.39
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1751.0,
+          "minimum": 1751.0,
+          "maximum": 1751.0
+        },
+        "score": {
+          "count": 18,
+          "median": 2.995,
+          "minimum": 2.99,
+          "maximum": 3.04
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1751
+      }
+    },
+    {
+      "pair_index": 6,
+      "trial_type": "adaptive-v7",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v7_observe_20261126_135433_846711_3506.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.1533,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1533,
+      "start_high_order_blocks": 1751,
+      "monitor_summary": {
+        "file": "controller_v7_observe_20261126_135433_846711_3506.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "MEDIUM": 8,
+          "LOW": 14
+        },
+        "mode_changes": 1,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 4,
+        "actuator_values_observed": [
+          20.0
+        ],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.175,
+          "minimum": 8.11,
+          "maximum": 8.38
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1751.0,
+          "minimum": 1751.0,
+          "maximum": 1751.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.0,
+          "minimum": 2.99,
+          "maximum": 3.04
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1751
+      }
+    },
+    {
+      "pair_index": 6,
+      "trial_type": "static-0",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v6_observe_20261126_135525_091355_3508.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.1898,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1898,
+      "start_high_order_blocks": 1751,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_135525_091355_3508.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "LOW": 22
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.185,
+          "minimum": 8.13,
+          "maximum": 8.34
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1751.0,
+          "minimum": 1751.0,
+          "maximum": 1751.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.005,
+          "minimum": 2.98,
+          "maximum": 3.02
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1751
+      }
+    },
+    {
+      "pair_index": 7,
+      "trial_type": "static-80",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v6_observe_20261126_135616_341975_3510.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.1747,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1747,
+      "start_high_order_blocks": 1751,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_135616_341975_3510.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "LOW": 22
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.225,
+          "minimum": 8.14,
+          "maximum": 8.39
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1751.0,
+          "minimum": 1751.0,
+          "maximum": 1751.0
+        },
+        "score": {
+          "count": 18,
+          "median": 3.0,
+          "minimum": 2.99,
+          "maximum": 3.03
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1751
+      }
+    },
+    {
+      "pair_index": 7,
+      "trial_type": "adaptive",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v6_observe_20261126_135707_529727_3512.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.1532,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1532,
+      "start_high_order_blocks": 1751,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_135707_529727_3512.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "MEDIUM": 6,
+          "LOW": 16
+        },
+        "mode_changes": 1,
+        "kernel_writes": 1,
+        "blocked_missing_samples": 4,
+        "actuator_values_observed": [
+          10.0,
+          20.0
+        ],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.135,
+          "minimum": 8.12,
+          "maximum": 8.36
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1751.0,
+          "minimum": 1751.0,
+          "maximum": 1751.0
+        },
+        "score": {
+          "count": 18,
+          "median": 2.99,
+          "minimum": 2.98,
+          "maximum": 3.03
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1751
+      }
+    },
+    {
+      "pair_index": 7,
+      "trial_type": "adaptive-v7",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v7_observe_20261126_135758_728625_3515.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.1742,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1742,
+      "start_high_order_blocks": 1751,
+      "monitor_summary": {
+        "file": "controller_v7_observe_20261126_135758_728625_3515.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "MEDIUM": 8,
+          "LOW": 14
+        },
+        "mode_changes": 1,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 4,
+        "actuator_values_observed": [
+          20.0
+        ],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.17,
+          "minimum": 8.14,
+          "maximum": 8.36
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1751.0,
+          "minimum": 1751.0,
+          "maximum": 1751.0
+        },
+        "score": {
+          "count": 18,
+          "median": 2.99,
+          "minimum": 2.99,
+          "maximum": 3.03
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1751
+      }
+    },
+    {
+      "pair_index": 7,
+      "trial_type": "static-0",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v6_observe_20261126_135849_976469_3517.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.1957,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1957,
+      "start_high_order_blocks": 1751,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_135849_976469_3517.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "LOW": 22
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.15,
+          "minimum": 8.14,
+          "maximum": 8.36
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1751.0,
+          "minimum": 1751.0,
+          "maximum": 1751.0
+        },
+        "score": {
+          "count": 18,
+          "median": 2.99,
+          "minimum": 2.99,
+          "maximum": 3.03
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1751
+      }
+    },
+    {
+      "pair_index": 7,
+      "trial_type": "static-default",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 1,
+      "monitor_csv": "controller_v6_observe_20261126_135941_193303_3519.csv",
+      "workload_json": null,
+      "controller_cpu_seconds": 0.1647,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1647,
+      "start_high_order_blocks": 1751,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_135941_193303_3519.csv",
+        "sample_count": 22,
+        "duration_seconds": 42.02,
+        "mode_counts": {
+          "LOW": 22
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 22,
+          "median": 8.15,
+          "minimum": 8.15,
+          "maximum": 8.34
+        },
+        "order9_blocks": {
+          "count": 22,
+          "median": 1751.0,
+          "minimum": 1751.0,
+          "maximum": 1751.0
+        },
+        "score": {
+          "count": 18,
+          "median": 2.99,
+          "minimum": 2.99,
+          "maximum": 3.02
+        }
+      },
+      "workload_summary": null,
+      "monitor_stderr": "",
+      "workload_stderr": "Traceback (most recent call last):\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 625, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 597, in main\n    res = run_mixed_fragmentation_workload(\n        stress_fraction=DEFAULT_MIXED_FRACTION if args.stress_fraction is None else args.stress_fraction,\n    ...<4 lines>...\n        log_dir=args.log_dir,\n    )\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 355, in run_mixed_fragmentation_workload\n    mem_total_mib, mem_avail_mib = _check_stress_preflight(meminfo_path)\n                                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/home/user/FragTune/FragTune/src/fragmentation_workload.py\", line 92, in _check_stress_preflight\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Refusing --stress: swap is enabled (SwapTotal=2097152 KiB). Run only on a snapshotted test VM with swap off.",
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1751
+      }
+    }
+  ],
+  "comparison": {
+    "initial_compaction_proactiveness": 20,
+    "kernel_release": "6.18.58.1-microsoft-standard-WSL2",
+    "by_arm": {
+      "static-0": {
+        "trial_count": 8,
+        "thp_success_rate": null,
+        "latency_ms": null,
+        "total_compact_stalls": null,
+        "total_thp_fallbacks": null,
+        "compaction_cpu_seconds": {
+          "count": 8,
+          "median": 0.17,
+          "minimum": 0.127,
+          "maximum": 0.196
+        },
+        "total_mode_changes": 0,
+        "total_kernel_writes": 0
+      },
+      "static-default": {
+        "trial_count": 8,
+        "thp_success_rate": null,
+        "latency_ms": null,
+        "total_compact_stalls": null,
+        "total_thp_fallbacks": null,
+        "compaction_cpu_seconds": {
+          "count": 8,
+          "median": 0.16,
+          "minimum": 0.141,
+          "maximum": 0.209
+        },
+        "total_mode_changes": 0,
+        "total_kernel_writes": 0
+      },
+      "static-80": {
+        "trial_count": 8,
+        "thp_success_rate": null,
+        "latency_ms": null,
+        "total_compact_stalls": null,
+        "total_thp_fallbacks": null,
+        "compaction_cpu_seconds": {
+          "count": 8,
+          "median": 0.169,
+          "minimum": 0.13,
+          "maximum": 0.187
+        },
+        "total_mode_changes": 0,
+        "total_kernel_writes": 0
+      },
+      "adaptive": {
+        "trial_count": 8,
+        "thp_success_rate": null,
+        "latency_ms": null,
+        "total_compact_stalls": null,
+        "total_thp_fallbacks": null,
+        "compaction_cpu_seconds": {
+          "count": 8,
+          "median": 0.16,
+          "minimum": 0.129,
+          "maximum": 0.192
+        },
+        "total_mode_changes": 8,
+        "total_kernel_writes": 8
+      },
+      "adaptive-v7": {
+        "trial_count": 8,
+        "thp_success_rate": null,
+        "latency_ms": null,
+        "total_compact_stalls": null,
+        "total_thp_fallbacks": null,
+        "compaction_cpu_seconds": {
+          "count": 8,
+          "median": 0.169,
+          "minimum": 0.136,
+          "maximum": 0.221
+        },
+        "total_mode_changes": 8,
+        "total_kernel_writes": 0
+      }
+    },
+    "blocked_adaptive_trials": 0,
+    "warnings": [],
+    "paired_tests": [
+      {
+        "arm": "static-0",
+        "baseline": "static-default",
+        "metric": "compaction_cpu_seconds",
+        "n_pairs": 8,
+        "n_nonzero": 8,
+        "skipped_pairs": 0,
+        "p_value": 0.742188,
+        "significant_at_0_05": false,
+        "median_diff": 0.0115,
+        "ci_95_low": -0.0332,
+        "ci_95_high": 0.0295,
+        "rank_biserial": 0.1667,
+        "p_adjusted_holm": 1.0,
+        "significant_holm_0_05": false
+      },
+      {
+        "arm": "static-80",
+        "baseline": "static-default",
+        "metric": "compaction_cpu_seconds",
+        "n_pairs": 8,
+        "n_nonzero": 8,
+        "skipped_pairs": 0,
+        "p_value": 0.945312,
+        "significant_at_0_05": false,
+        "median_diff": -0.0004,
+        "ci_95_low": -0.0225,
+        "ci_95_high": 0.0118,
+        "rank_biserial": -0.0556,
+        "p_adjusted_holm": 1.0,
+        "significant_holm_0_05": false
+      },
+      {
+        "arm": "adaptive",
+        "baseline": "static-default",
+        "metric": "compaction_cpu_seconds",
+        "n_pairs": 8,
+        "n_nonzero": 8,
+        "skipped_pairs": 0,
+        "p_value": 1.0,
+        "significant_at_0_05": false,
+        "median_diff": 0.0028,
+        "ci_95_low": -0.0227,
+        "ci_95_high": 0.0204,
+        "rank_biserial": 0.0,
+        "p_adjusted_holm": 1.0,
+        "significant_holm_0_05": false
+      },
+      {
+        "arm": "adaptive-v7",
+        "baseline": "static-default",
+        "metric": "compaction_cpu_seconds",
+        "n_pairs": 8,
+        "n_nonzero": 8,
+        "skipped_pairs": 0,
+        "p_value": 0.460938,
+        "significant_at_0_05": false,
+        "median_diff": 0.016,
+        "ci_95_low": -0.0239,
+        "ci_95_high": 0.0619,
+        "rank_biserial": 0.3333,
+        "p_adjusted_holm": 1.0,
+        "significant_holm_0_05": false
+      }
+    ],
+    "wilcoxon_by_arm": {
+      "adaptive": {
+        "latency_ms": null,
+        "thp_success_rate": null,
+        "compaction_cpu_seconds": {
+          "test": "wilcoxon_signed_rank",
+          "n_nonzero": 8,
+          "w_stat": 18.0,
+          "p_value": 1.0,
+          "rank_biserial": 0.0,
+          "median_diff": 0.0028,
+          "ci_95_low": -0.0227,
+          "ci_95_high": 0.0204,
+          "significant_at_0_05": false,
+          "note": "Difference is not statistically significant (p=1.0, n=8, r_rb=0.0; minimum n=6 needed for two-sided p<0.05).",
+          "skipped_pairs": 0
+        }
+      },
+      "adaptive-v7": {
+        "latency_ms": null,
+        "thp_success_rate": null,
+        "compaction_cpu_seconds": {
+          "test": "wilcoxon_signed_rank",
+          "n_nonzero": 8,
+          "w_stat": 12.0,
+          "p_value": 0.460938,
+          "rank_biserial": 0.3333,
+          "median_diff": 0.016,
+          "ci_95_low": -0.0239,
+          "ci_95_high": 0.0619,
+          "significant_at_0_05": false,
+          "note": "Difference is not statistically significant (p=0.460938, n=8, r_rb=0.3333; minimum n=6 needed for two-sided p<0.05).",
+          "skipped_pairs": 0
+        }
+      }
+    },
+    "wilcoxon_adaptive_vs_static_default": {
+      "latency_ms": null,
+      "thp_success_rate": null,
+      "compaction_cpu_seconds": {
+        "test": "wilcoxon_signed_rank",
+        "n_nonzero": 8,
+        "w_stat": 18.0,
+        "p_value": 1.0,
+        "rank_biserial": 0.0,
+        "median_diff": 0.0028,
+        "ci_95_low": -0.0227,
+        "ci_95_high": 0.0204,
+        "significant_at_0_05": false,
+        "note": "Difference is not statistically significant (p=1.0, n=8, r_rb=0.0; minimum n=6 needed for two-sided p<0.05).",
+        "skipped_pairs": 0
+      }
+    },
+    "wilcoxon_adaptive_vs_static_default_latency": null,
+    "markdown_table": "| Arm | Trials | THP Success Rate | Latency Median (min-max ms) | Total compact_stall | Compaction CPU Median (s) | Mode Changes | Kernel Writes |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| static-0 | 8 | n/a | n/a | None | 0.17 (0.127-0.196) | 0 | 0 |\n| static-default | 8 | n/a | n/a | None | 0.16 (0.141-0.209) | 0 | 0 |\n| static-80 | 8 | n/a | n/a | None | 0.169 (0.13-0.187) | 0 | 0 |\n| adaptive | 8 | n/a | n/a | None | 0.16 (0.129-0.192) | 8 | 8 |\n| adaptive-v7 | 8 | n/a | n/a | None | 0.169 (0.136-0.221) | 8 | 0 |",
+    "any_compaction_stalls_observed": false,
+    "any_thp_fallbacks_observed": false,
+    "validated_under_fragmentation": false,
+    "note": "Zero compact_stall and thp_fault_fallback observed; adaptive benefit under fragmentation remains unvalidated."
+  }
+}

@@ -1,0 +1,44 @@
+FragTune V7 bounded live monitor (fast-up / slow-down, LOW >= host default)
+Duration: 75s; interval: 2s
+Actuation requested: changes are bounded, rate-limited, and restored on exit.
+t=0.02s pressure=8.97% order9+=1652 baseline=WARMING_UP score=None mode=MEDIUM state=OBSERVE_ONLY action=BLOCKED_MISSING_INPUT
+t=2.02s pressure=8.79% order9+=1652 baseline=WARMING_UP score=None mode=MEDIUM state=OBSERVE_ONLY action=BLOCKED_MISSING_INPUT
+t=4.02s pressure=8.58% order9+=1652 baseline=WARMING_UP score=None mode=MEDIUM state=OBSERVE_ONLY action=BLOCKED_MISSING_INPUT
+t=6.02s pressure=8.37% order9+=1652 baseline=WARMING_UP score=None mode=MEDIUM state=OBSERVE_ONLY action=BLOCKED_MISSING_INPUT
+t=8.02s pressure=8.22% order9+=1652 baseline=BASELINE_ESTABLISHED score=3.02 mode=MEDIUM state=TRANSITION_PENDING action=WAITING_FOR_DWELL
+t=10.02s pressure=8.07% order9+=1652 baseline=TRACKING score=3.0 mode=MEDIUM state=TRANSITION_PENDING action=WAITING_FOR_DWELL
+t=12.03s pressure=7.96% order9+=1652 baseline=TRACKING score=2.98 mode=MEDIUM state=TRANSITION_PENDING action=WAITING_FOR_DWELL
+t=14.02s pressure=7.84% order9+=1652 baseline=TRACKING score=2.96 mode=MEDIUM state=TRANSITION_PENDING action=WAITING_FOR_DWELL
+t=16.02s pressure=8.25% order9+=1652 baseline=TRACKING score=3.03 mode=LOW state=MODE_CHANGED action=UNCHANGED
+t=18.02s pressure=8.56% order9+=1652 baseline=TRACKING score=3.08 mode=LOW state=OBSERVE_ONLY action=UNCHANGED
+t=20.03s pressure=8.51% order9+=1652 baseline=TRACKING score=3.08 mode=LOW state=OBSERVE_ONLY action=UNCHANGED
+t=22.02s pressure=8.86% order9+=1650 baseline=TRACKING score=3.2 mode=LOW state=OBSERVE_ONLY action=UNCHANGED
+t=24.02s pressure=8.8% order9+=1650 baseline=TRACKING score=3.19 mode=LOW state=OBSERVE_ONLY action=UNCHANGED
+t=26.02s pressure=9.27% order9+=1643 baseline=TRACKING score=3.48 mode=LOW state=OBSERVE_ONLY action=UNCHANGED
+t=28.02s pressure=9.65% order9+=1636 baseline=TRACKING score=3.76 mode=LOW state=OBSERVE_ONLY action=UNCHANGED
+t=30.02s pressure=10.02% order9+=1630 baseline=TRACKING score=4.01 mode=LOW state=OBSERVE_ONLY action=UNCHANGED
+t=32.02s pressure=10.01% order9+=1630 baseline=TRACKING score=4.01 mode=LOW state=OBSERVE_ONLY action=UNCHANGED
+t=34.02s pressure=10.42% order9+=1621 baseline=TRACKING score=4.35 mode=LOW state=OBSERVE_ONLY action=UNCHANGED
+t=36.02s pressure=10.82% order9+=1613 baseline=TRACKING score=4.66 mode=LOW state=OBSERVE_ONLY action=UNCHANGED
+t=38.02s pressure=10.82% order9+=1614 baseline=TRACKING score=4.63 mode=LOW state=OBSERVE_ONLY action=UNCHANGED
+t=40.02s pressure=11.22% order9+=1606 baseline=TRACKING score=4.94 mode=LOW state=OBSERVE_ONLY action=UNCHANGED
+t=42.02s pressure=11.72% order9+=1596 baseline=TRACKING score=5.33 mode=LOW state=OBSERVE_ONLY action=UNCHANGED
+t=44.02s pressure=12.12% order9+=1588 baseline=TRACKING score=5.64 mode=LOW state=OBSERVE_ONLY action=UNCHANGED
+t=46.02s pressure=12.12% order9+=1588 baseline=TRACKING score=5.64 mode=LOW state=OBSERVE_ONLY action=UNCHANGED
+t=48.02s pressure=12.52% order9+=1580 baseline=TRACKING score=5.95 mode=LOW state=OBSERVE_ONLY action=UNCHANGED
+t=50.02s pressure=12.92% order9+=1573 baseline=TRACKING score=6.24 mode=LOW state=OBSERVE_ONLY action=UNCHANGED
+t=52.02s pressure=12.92% order9+=1573 baseline=TRACKING score=6.24 mode=LOW state=OBSERVE_ONLY action=UNCHANGED
+t=54.02s pressure=13.33% order9+=1565 baseline=TRACKING score=6.55 mode=LOW state=OBSERVE_ONLY action=UNCHANGED
+t=56.02s pressure=13.73% order9+=1557 baseline=TRACKING score=6.86 mode=LOW state=OBSERVE_ONLY action=UNCHANGED
+t=58.02s pressure=14.12% order9+=1549 baseline=TRACKING score=7.17 mode=LOW state=OBSERVE_ONLY action=UNCHANGED
+t=60.02s pressure=14.12% order9+=1549 baseline=TRACKING score=7.16 mode=LOW state=OBSERVE_ONLY action=UNCHANGED
+t=62.02s pressure=7.64% order9+=1653 baseline=TRACKING score=2.96 mode=LOW state=OBSERVE_ONLY action=UNCHANGED
+t=64.02s pressure=7.53% order9+=1653 baseline=TRACKING score=2.93 mode=LOW state=OBSERVE_ONLY action=UNCHANGED
+t=66.02s pressure=7.51% order9+=1653 baseline=TRACKING score=2.93 mode=LOW state=OBSERVE_ONLY action=UNCHANGED
+t=68.02s pressure=7.49% order9+=1653 baseline=TRACKING score=2.92 mode=LOW state=OBSERVE_ONLY action=UNCHANGED
+t=70.02s pressure=7.48% order9+=1653 baseline=TRACKING score=2.92 mode=LOW state=OBSERVE_ONLY action=UNCHANGED
+t=72.02s pressure=7.48% order9+=1653 baseline=TRACKING score=2.92 mode=LOW state=OBSERVE_ONLY action=UNCHANGED
+t=74.02s pressure=7.45% order9+=1653 baseline=TRACKING score=2.92 mode=LOW state=OBSERVE_ONLY action=UNCHANGED
+Actuator shutdown: {'status': 'RESTORED', 'value': 20}
+Kernel interface writes performed: 0
+CSV saved: /home/user/FragTune/FragTune/logs/live_demo_capture/20261126_163100/controller_v7_observe_20261126_163100_518727_459.csv

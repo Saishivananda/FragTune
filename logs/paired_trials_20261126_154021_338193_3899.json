@@ -1,0 +1,895 @@
+{
+  "timestamp": "2026-11-26T15:40:21+00:00",
+  "system_info": {
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "ram_total_mib": 7785,
+    "swap_total_mib": 2048,
+    "thp_enabled": "always [madvise] never",
+    "thp_defrag": "always defer defer+madvise [madvise] never"
+  },
+  "thp_enabled": "always [madvise] never",
+  "thp_defrag": "always defer defer+madvise [madvise] never",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2",
+  "ram_total_mib": 7785,
+  "swap_total_mib": 2048,
+  "plan": {
+    "kernel_release": "6.18.58.1-microsoft-standard-WSL2",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "ram_total_mib": 7785,
+    "swap_total_mib": 2048,
+    "thp_enabled": "always [madvise] never",
+    "thp_defrag": "always defer defer+madvise [madvise] never",
+    "mem_available_mib": 7226,
+    "initial_compaction_proactiveness": 20,
+    "workload_mode": "standard",
+    "workload_total_mib": 512,
+    "workload_thp_mib": 128,
+    "stress_fraction": null,
+    "quiet_seconds": null,
+    "cycles": null,
+    "low_floor": 20,
+    "min_change_interval_seconds": 10.0,
+    "monitor_duration_seconds": 35.0,
+    "equalized_interval_signals": true,
+    "reset_between_trials": true,
+    "drop_caches": false,
+    "schedule": [
+      [
+        0,
+        "static-0"
+      ],
+      [
+        0,
+        "static-default"
+      ],
+      [
+        0,
+        "static-80"
+      ],
+      [
+        0,
+        "adaptive"
+      ],
+      [
+        0,
+        "adaptive-v7"
+      ]
+    ],
+    "apply_enabled": true
+  },
+  "trials": [
+    {
+      "pair_index": 0,
+      "trial_type": "static-0",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_153653_277535_3900.csv",
+      "workload_json": "frag_workload_20261126_153707_722308_3904.json",
+      "controller_cpu_seconds": 0.1621,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1621,
+      "start_high_order_blocks": 1754,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_153653_277535_3900.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "LOW": 18
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.68,
+          "minimum": 7.58,
+          "maximum": 13.17
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1754.0,
+          "minimum": 1585.0,
+          "maximum": 1754.0
+        },
+        "score": {
+          "count": 14,
+          "median": 2.835,
+          "minimum": 2.82,
+          "maximum": 12.32
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_153707_722308_3904.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 55.96,
+        "total_duration_seconds": 3.45,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1754
+      }
+    },
+    {
+      "pair_index": 0,
+      "trial_type": "static-default",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_153736_464120_3905.csv",
+      "workload_json": "frag_workload_20261126_153750_870502_3906.json",
+      "controller_cpu_seconds": 0.1755,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1755,
+      "start_high_order_blocks": 1754,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_153736_464120_3905.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "LOW": 18
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.59,
+          "minimum": 7.57,
+          "maximum": 13.12
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1754.0,
+          "minimum": 1588.0,
+          "maximum": 1754.0
+        },
+        "score": {
+          "count": 14,
+          "median": 2.825,
+          "minimum": 2.82,
+          "maximum": 12.22
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_153750_870502_3906.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 50.1,
+        "total_duration_seconds": 3.42,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1754
+      }
+    },
+    {
+      "pair_index": 0,
+      "trial_type": "static-80",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_153819_716590_3907.csv",
+      "workload_json": "frag_workload_20261126_153834_150397_3908.json",
+      "controller_cpu_seconds": 0.1971,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1971,
+      "start_high_order_blocks": 1754,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_153819_716590_3907.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "LOW": 18
+        },
+        "mode_changes": 0,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 0,
+        "actuator_values_observed": [],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.56,
+          "minimum": 7.55,
+          "maximum": 13.04
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1754.0,
+          "minimum": 1588.0,
+          "maximum": 1754.0
+        },
+        "score": {
+          "count": 14,
+          "median": 2.83,
+          "minimum": 2.82,
+          "maximum": 12.21
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_153834_150397_3908.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 50.52,
+        "total_duration_seconds": 3.45,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1754
+      }
+    },
+    {
+      "pair_index": 0,
+      "trial_type": "adaptive",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v6_observe_20261126_153902_938100_3909.csv",
+      "workload_json": "frag_workload_20261126_153917_388078_3910.json",
+      "controller_cpu_seconds": 0.1548,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1548,
+      "start_high_order_blocks": 1754,
+      "monitor_summary": {
+        "file": "controller_v6_observe_20261126_153902_938100_3909.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "MEDIUM": 6,
+          "LOW": 12
+        },
+        "mode_changes": 1,
+        "kernel_writes": 1,
+        "blocked_missing_samples": 4,
+        "actuator_values_observed": [
+          10.0,
+          20.0
+        ],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.52,
+          "minimum": 7.52,
+          "maximum": 13.03
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1754.0,
+          "minimum": 1589.0,
+          "maximum": 1754.0
+        },
+        "score": {
+          "count": 14,
+          "median": 2.82,
+          "minimum": 2.82,
+          "maximum": 12.18
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_153917_388078_3910.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 52.37,
+        "total_duration_seconds": 3.421,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1754
+      }
+    },
+    {
+      "pair_index": 0,
+      "trial_type": "adaptive-v7",
+      "initial_sysctl": 20,
+      "monitor_returncode": 0,
+      "workload_returncode": 0,
+      "monitor_csv": "controller_v7_observe_20261126_153946_178017_3911.csv",
+      "workload_json": "frag_workload_20261126_154000_594383_3912.json",
+      "controller_cpu_seconds": 0.1892,
+      "kcompactd_cpu_seconds": 0.0,
+      "compaction_cpu_seconds": 0.1892,
+      "start_high_order_blocks": 1754,
+      "monitor_summary": {
+        "file": "controller_v7_observe_20261126_153946_178017_3911.csv",
+        "sample_count": 18,
+        "duration_seconds": 34.02,
+        "mode_counts": {
+          "MEDIUM": 8,
+          "LOW": 10
+        },
+        "mode_changes": 1,
+        "kernel_writes": 0,
+        "blocked_missing_samples": 4,
+        "actuator_values_observed": [
+          20.0
+        ],
+        "pressure_pct": {
+          "count": 18,
+          "median": 7.635,
+          "minimum": 7.54,
+          "maximum": 13.06
+        },
+        "order9_blocks": {
+          "count": 18,
+          "median": 1750.0,
+          "minimum": 1589.0,
+          "maximum": 1754.0
+        },
+        "score": {
+          "count": 14,
+          "median": 3.04,
+          "minimum": 2.82,
+          "maximum": 12.19
+        }
+      },
+      "workload_summary": {
+        "file": "frag_workload_20261126_154000_594383_3912.json",
+        "mode": "standard",
+        "configuration": {
+          "total_mib": 512,
+          "chunk_kib": 64,
+          "thp_mib": 128,
+          "hold_seconds": 3.0
+        },
+        "thp_allocation_latency_ms": 52.86,
+        "total_duration_seconds": 3.408,
+        "thp_fault_alloc": 64,
+        "thp_fault_fallback": 0,
+        "thp_success_rate": 1.0,
+        "compact_stall": 0,
+        "compaction_triggered": false,
+        "fallback_observed": false
+      },
+      "monitor_stderr": "",
+      "workload_stderr": "",
+      "workload_error": null,
+      "reset_info": {
+        "compact_memory_written": true,
+        "drop_caches_written": false,
+        "settle_seconds": 3.0,
+        "settled": true,
+        "start_high_order_blocks": 1754
+      }
+    }
+  ],
+  "comparison": {
+    "initial_compaction_proactiveness": 20,
+    "kernel_release": "6.18.58.1-microsoft-standard-WSL2",
+    "by_arm": {
+      "static-0": {
+        "trial_count": 1,
+        "thp_success_rate": {
+          "count": 1,
+          "median": 1.0,
+          "minimum": 1.0,
+          "maximum": 1.0
+        },
+        "latency_ms": {
+          "count": 1,
+          "median": 55.96,
+          "minimum": 55.96,
+          "maximum": 55.96
+        },
+        "total_compact_stalls": 0,
+        "total_thp_fallbacks": 0,
+        "compaction_cpu_seconds": {
+          "count": 1,
+          "median": 0.162,
+          "minimum": 0.162,
+          "maximum": 0.162
+        },
+        "total_mode_changes": 0,
+        "total_kernel_writes": 0
+      },
+      "static-default": {
+        "trial_count": 1,
+        "thp_success_rate": {
+          "count": 1,
+          "median": 1.0,
+          "minimum": 1.0,
+          "maximum": 1.0
+        },
+        "latency_ms": {
+          "count": 1,
+          "median": 50.1,
+          "minimum": 50.1,
+          "maximum": 50.1
+        },
+        "total_compact_stalls": 0,
+        "total_thp_fallbacks": 0,
+        "compaction_cpu_seconds": {
+          "count": 1,
+          "median": 0.175,
+          "minimum": 0.175,
+          "maximum": 0.175
+        },
+        "total_mode_changes": 0,
+        "total_kernel_writes": 0
+      },
+      "static-80": {
+        "trial_count": 1,
+        "thp_success_rate": {
+          "count": 1,
+          "median": 1.0,
+          "minimum": 1.0,
+          "maximum": 1.0
+        },
+        "latency_ms": {
+          "count": 1,
+          "median": 50.52,
+          "minimum": 50.52,
+          "maximum": 50.52
+        },
+        "total_compact_stalls": 0,
+        "total_thp_fallbacks": 0,
+        "compaction_cpu_seconds": {
+          "count": 1,
+          "median": 0.197,
+          "minimum": 0.197,
+          "maximum": 0.197
+        },
+        "total_mode_changes": 0,
+        "total_kernel_writes": 0
+      },
+      "adaptive": {
+        "trial_count": 1,
+        "thp_success_rate": {
+          "count": 1,
+          "median": 1.0,
+          "minimum": 1.0,
+          "maximum": 1.0
+        },
+        "latency_ms": {
+          "count": 1,
+          "median": 52.37,
+          "minimum": 52.37,
+          "maximum": 52.37
+        },
+        "total_compact_stalls": 0,
+        "total_thp_fallbacks": 0,
+        "compaction_cpu_seconds": {
+          "count": 1,
+          "median": 0.155,
+          "minimum": 0.155,
+          "maximum": 0.155
+        },
+        "total_mode_changes": 1,
+        "total_kernel_writes": 1
+      },
+      "adaptive-v7": {
+        "trial_count": 1,
+        "thp_success_rate": {
+          "count": 1,
+          "median": 1.0,
+          "minimum": 1.0,
+          "maximum": 1.0
+        },
+        "latency_ms": {
+          "count": 1,
+          "median": 52.86,
+          "minimum": 52.86,
+          "maximum": 52.86
+        },
+        "total_compact_stalls": 0,
+        "total_thp_fallbacks": 0,
+        "compaction_cpu_seconds": {
+          "count": 1,
+          "median": 0.189,
+          "minimum": 0.189,
+          "maximum": 0.189
+        },
+        "total_mode_changes": 1,
+        "total_kernel_writes": 0
+      }
+    },
+    "blocked_adaptive_trials": 0,
+    "warnings": [],
+    "workload_failures": [],
+    "paired_tests": [
+      {
+        "arm": "static-0",
+        "baseline": "static-default",
+        "metric": "latency_ms",
+        "n_pairs": 1,
+        "n_nonzero": 1,
+        "skipped_pairs": 0,
+        "p_value": 1.0,
+        "significant_at_0_05": false,
+        "median_diff": 5.86,
+        "ci_95_low": 5.86,
+        "ci_95_high": 5.86,
+        "rank_biserial": 1.0,
+        "p_adjusted_holm": 1.0,
+        "significant_holm_0_05": false
+      },
+      {
+        "arm": "static-0",
+        "baseline": "static-default",
+        "metric": "thp_success_rate",
+        "n_pairs": 1,
+        "n_nonzero": 0,
+        "skipped_pairs": 0,
+        "p_value": 1.0,
+        "significant_at_0_05": false,
+        "median_diff": 0.0,
+        "ci_95_low": 0.0,
+        "ci_95_high": 0.0,
+        "rank_biserial": 0.0,
+        "p_adjusted_holm": 1.0,
+        "significant_holm_0_05": false
+      },
+      {
+        "arm": "static-0",
+        "baseline": "static-default",
+        "metric": "compaction_cpu_seconds",
+        "n_pairs": 1,
+        "n_nonzero": 1,
+        "skipped_pairs": 0,
+        "p_value": 1.0,
+        "significant_at_0_05": false,
+        "median_diff": -0.0134,
+        "ci_95_low": -0.0134,
+        "ci_95_high": -0.0134,
+        "rank_biserial": -1.0,
+        "p_adjusted_holm": 1.0,
+        "significant_holm_0_05": false
+      },
+      {
+        "arm": "static-80",
+        "baseline": "static-default",
+        "metric": "latency_ms",
+        "n_pairs": 1,
+        "n_nonzero": 1,
+        "skipped_pairs": 0,
+        "p_value": 1.0,
+        "significant_at_0_05": false,
+        "median_diff": 0.42,
+        "ci_95_low": 0.42,
+        "ci_95_high": 0.42,
+        "rank_biserial": 1.0,
+        "p_adjusted_holm": 1.0,
+        "significant_holm_0_05": false
+      },
+      {
+        "arm": "static-80",
+        "baseline": "static-default",
+        "metric": "thp_success_rate",
+        "n_pairs": 1,
+        "n_nonzero": 0,
+        "skipped_pairs": 0,
+        "p_value": 1.0,
+        "significant_at_0_05": false,
+        "median_diff": 0.0,
+        "ci_95_low": 0.0,
+        "ci_95_high": 0.0,
+        "rank_biserial": 0.0,
+        "p_adjusted_holm": 1.0,
+        "significant_holm_0_05": false
+      },
+      {
+        "arm": "static-80",
+        "baseline": "static-default",
+        "metric": "compaction_cpu_seconds",
+        "n_pairs": 1,
+        "n_nonzero": 1,
+        "skipped_pairs": 0,
+        "p_value": 1.0,
+        "significant_at_0_05": false,
+        "median_diff": 0.0216,
+        "ci_95_low": 0.0216,
+        "ci_95_high": 0.0216,
+        "rank_biserial": 1.0,
+        "p_adjusted_holm": 1.0,
+        "significant_holm_0_05": false
+      },
+      {
+        "arm": "adaptive",
+        "baseline": "static-default",
+        "metric": "latency_ms",
+        "n_pairs": 1,
+        "n_nonzero": 1,
+        "skipped_pairs": 0,
+        "p_value": 1.0,
+        "significant_at_0_05": false,
+        "median_diff": 2.27,
+        "ci_95_low": 2.27,
+        "ci_95_high": 2.27,
+        "rank_biserial": 1.0,
+        "p_adjusted_holm": 1.0,
+        "significant_holm_0_05": false
+      },
+      {
+        "arm": "adaptive",
+        "baseline": "static-default",
+        "metric": "thp_success_rate",
+        "n_pairs": 1,
+        "n_nonzero": 0,
+        "skipped_pairs": 0,
+        "p_value": 1.0,
+        "significant_at_0_05": false,
+        "median_diff": 0.0,
+        "ci_95_low": 0.0,
+        "ci_95_high": 0.0,
+        "rank_biserial": 0.0,
+        "p_adjusted_holm": 1.0,
+        "significant_holm_0_05": false
+      },
+      {
+        "arm": "adaptive",
+        "baseline": "static-default",
+        "metric": "compaction_cpu_seconds",
+        "n_pairs": 1,
+        "n_nonzero": 1,
+        "skipped_pairs": 0,
+        "p_value": 1.0,
+        "significant_at_0_05": false,
+        "median_diff": -0.0207,
+        "ci_95_low": -0.0207,
+        "ci_95_high": -0.0207,
+        "rank_biserial": -1.0,
+        "p_adjusted_holm": 1.0,
+        "significant_holm_0_05": false
+      },
+      {
+        "arm": "adaptive-v7",
+        "baseline": "static-default",
+        "metric": "latency_ms",
+        "n_pairs": 1,
+        "n_nonzero": 1,
+        "skipped_pairs": 0,
+        "p_value": 1.0,
+        "significant_at_0_05": false,
+        "median_diff": 2.76,
+        "ci_95_low": 2.76,
+        "ci_95_high": 2.76,
+        "rank_biserial": 1.0,
+        "p_adjusted_holm": 1.0,
+        "significant_holm_0_05": false
+      },
+      {
+        "arm": "adaptive-v7",
+        "baseline": "static-default",
+        "metric": "thp_success_rate",
+        "n_pairs": 1,
+        "n_nonzero": 0,
+        "skipped_pairs": 0,
+        "p_value": 1.0,
+        "significant_at_0_05": false,
+        "median_diff": 0.0,
+        "ci_95_low": 0.0,
+        "ci_95_high": 0.0,
+        "rank_biserial": 0.0,
+        "p_adjusted_holm": 1.0,
+        "significant_holm_0_05": false
+      },
+      {
+        "arm": "adaptive-v7",
+        "baseline": "static-default",
+        "metric": "compaction_cpu_seconds",
+        "n_pairs": 1,
+        "n_nonzero": 1,
+        "skipped_pairs": 0,
+        "p_value": 1.0,
+        "significant_at_0_05": false,
+        "median_diff": 0.0137,
+        "ci_95_low": 0.0137,
+        "ci_95_high": 0.0137,
+        "rank_biserial": 1.0,
+        "p_adjusted_holm": 1.0,
+        "significant_holm_0_05": false
+      }
+    ],
+    "wilcoxon_by_arm": {
+      "adaptive": {
+        "latency_ms": {
+          "test": "wilcoxon_signed_rank",
+          "n_nonzero": 1,
+          "w_stat": 0,
+          "p_value": 1.0,
+          "rank_biserial": 1.0,
+          "median_diff": 2.27,
+          "ci_95_low": 2.27,
+          "ci_95_high": 2.27,
+          "significant_at_0_05": false,
+          "note": "Difference is not statistically significant (p=1.0, n=1, r_rb=1.0; minimum n=6 needed for two-sided p<0.05).",
+          "skipped_pairs": 0
+        },
+        "thp_success_rate": {
+          "test": "wilcoxon_signed_rank",
+          "n_nonzero": 0,
+          "w_stat": null,
+          "p_value": 1.0,
+          "rank_biserial": 0.0,
+          "median_diff": 0.0,
+          "ci_95_low": 0.0,
+          "ci_95_high": 0.0,
+          "significant_at_0_05": false,
+          "note": "All paired differences are zero; difference is not statistically significant.",
+          "skipped_pairs": 0
+        },
+        "compaction_cpu_seconds": {
+          "test": "wilcoxon_signed_rank",
+          "n_nonzero": 1,
+          "w_stat": 0,
+          "p_value": 1.0,
+          "rank_biserial": -1.0,
+          "median_diff": -0.0207,
+          "ci_95_low": -0.0207,
+          "ci_95_high": -0.0207,
+          "significant_at_0_05": false,
+          "note": "Difference is not statistically significant (p=1.0, n=1, r_rb=-1.0; minimum n=6 needed for two-sided p<0.05).",
+          "skipped_pairs": 0
+        }
+      },
+      "adaptive-v7": {
+        "latency_ms": {
+          "test": "wilcoxon_signed_rank",
+          "n_nonzero": 1,
+          "w_stat": 0,
+          "p_value": 1.0,
+          "rank_biserial": 1.0,
+          "median_diff": 2.76,
+          "ci_95_low": 2.76,
+          "ci_95_high": 2.76,
+          "significant_at_0_05": false,
+          "note": "Difference is not statistically significant (p=1.0, n=1, r_rb=1.0; minimum n=6 needed for two-sided p<0.05).",
+          "skipped_pairs": 0
+        },
+        "thp_success_rate": {
+          "test": "wilcoxon_signed_rank",
+          "n_nonzero": 0,
+          "w_stat": null,
+          "p_value": 1.0,
+          "rank_biserial": 0.0,
+          "median_diff": 0.0,
+          "ci_95_low": 0.0,
+          "ci_95_high": 0.0,
+          "significant_at_0_05": false,
+          "note": "All paired differences are zero; difference is not statistically significant.",
+          "skipped_pairs": 0
+        },
+        "compaction_cpu_seconds": {
+          "test": "wilcoxon_signed_rank",
+          "n_nonzero": 1,
+          "w_stat": 0,
+          "p_value": 1.0,
+          "rank_biserial": 1.0,
+          "median_diff": 0.0137,
+          "ci_95_low": 0.0137,
+          "ci_95_high": 0.0137,
+          "significant_at_0_05": false,
+          "note": "Difference is not statistically significant (p=1.0, n=1, r_rb=1.0; minimum n=6 needed for two-sided p<0.05).",
+          "skipped_pairs": 0
+        }
+      }
+    },
+    "wilcoxon_adaptive_vs_static_default": {
+      "latency_ms": {
+        "test": "wilcoxon_signed_rank",
+        "n_nonzero": 1,
+        "w_stat": 0,
+        "p_value": 1.0,
+        "rank_biserial": 1.0,
+        "median_diff": 2.27,
+        "ci_95_low": 2.27,
+        "ci_95_high": 2.27,
+        "significant_at_0_05": false,
+        "note": "Difference is not statistically significant (p=1.0, n=1, r_rb=1.0; minimum n=6 needed for two-sided p<0.05).",
+        "skipped_pairs": 0
+      },
+      "thp_success_rate": {
+        "test": "wilcoxon_signed_rank",
+        "n_nonzero": 0,
+        "w_stat": null,
+        "p_value": 1.0,
+        "rank_biserial": 0.0,
+        "median_diff": 0.0,
+        "ci_95_low": 0.0,
+        "ci_95_high": 0.0,
+        "significant_at_0_05": false,
+        "note": "All paired differences are zero; difference is not statistically significant.",
+        "skipped_pairs": 0
+      },
+      "compaction_cpu_seconds": {
+        "test": "wilcoxon_signed_rank",
+        "n_nonzero": 1,
+        "w_stat": 0,
+        "p_value": 1.0,
+        "rank_biserial": -1.0,
+        "median_diff": -0.0207,
+        "ci_95_low": -0.0207,
+        "ci_95_high": -0.0207,
+        "significant_at_0_05": false,
+        "note": "Difference is not statistically significant (p=1.0, n=1, r_rb=-1.0; minimum n=6 needed for two-sided p<0.05).",
+        "skipped_pairs": 0
+      }
+    },
+    "wilcoxon_adaptive_vs_static_default_latency": {
+      "test": "wilcoxon_signed_rank",
+      "n_nonzero": 1,
+      "w_stat": 0,
+      "p_value": 1.0,
+      "rank_biserial": 1.0,
+      "median_diff": 2.27,
+      "ci_95_low": 2.27,
+      "ci_95_high": 2.27,
+      "significant_at_0_05": false,
+      "note": "Difference is not statistically significant (p=1.0, n=1, r_rb=1.0; minimum n=6 needed for two-sided p<0.05).",
+      "skipped_pairs": 0
+    },
+    "markdown_table": "| Arm | Trials | THP Success Rate | Latency Median (min-max ms) | Total compact_stall | Compaction CPU Median (s) | Mode Changes | Kernel Writes |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n| static-0 | 1 | 100.0% | 55.96 (55.96-55.96) | 0 | 0.162 (0.162-0.162) | 0 | 0 |\n| static-default | 1 | 100.0% | 50.1 (50.1-50.1) | 0 | 0.175 (0.175-0.175) | 0 | 0 |\n| static-80 | 1 | 100.0% | 50.52 (50.52-50.52) | 0 | 0.197 (0.197-0.197) | 0 | 0 |\n| adaptive | 1 | 100.0% | 52.37 (52.37-52.37) | 0 | 0.155 (0.155-0.155) | 1 | 1 |\n| adaptive-v7 | 1 | 100.0% | 52.86 (52.86-52.86) | 0 | 0.189 (0.189-0.189) | 1 | 0 |",
+    "any_compaction_stalls_observed": false,
+    "any_thp_fallbacks_observed": false,
+    "validated_under_fragmentation": false,
+    "note": "Zero compact_stall and thp_fault_fallback observed; adaptive benefit under fragmentation remains unvalidated."
+  }
+}

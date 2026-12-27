@@ -1,0 +1,19 @@
+timestamp,fragmentation_indicator_pct,memory_pressure_pct,mem_total_kb,mem_available_kb,normal_free_blocks_by_order,thp_enabled,thp_defrag,compaction_proactiveness,compact_migrate_scanned_delta,compact_free_scanned_delta,compact_isolated_delta,compact_stall_delta,compact_fail_delta,compact_success_delta,thp_collapse_alloc_delta,thp_collapse_alloc_failed_delta,thp_fault_alloc_delta,thp_fault_fallback_delta,thp_migration_success_delta,thp_migration_fail_delta
+2026-10-14T10:37:10+05:30,33.15,23.6,16080180,12284640,426 301 397 232 357 310 153 60 28 10 1817,always [madvise] never,always defer defer+madvise [madvise] never,20,,,,,,,,,,,,
+2026-10-14T10:37:15+05:30,31.3,23.6,16080180,12285536,137 460 428 219 354 309 152 61 28 10 1817,always [madvise] never,always defer defer+madvise [madvise] never,20,0,0,0,0,0,0,0,0,0,0,0,0
+2026-10-14T10:37:20+05:30,29.27,23.6,16080180,12284888,86 391 432 221 354 309 152 61 28 10 1817,always [madvise] never,always defer defer+madvise [madvise] never,20,0,0,0,0,0,0,0,0,0,0,0,0
+2026-10-14T10:37:25+05:30,28.71,23.6,16080180,12284636,109 332 436 223 354 309 152 61 28 10 1817,always [madvise] never,always defer defer+madvise [madvise] never,20,0,0,0,0,0,0,0,0,0,0,0,0
+2026-10-14T10:37:30+05:30,31.54,23.62,16080180,12282296,480 196 338 233 330 309 152 61 28 10 1817,always [madvise] never,always defer defer+madvise [madvise] never,20,0,0,0,0,0,0,0,0,0,0,0,0
+2026-10-14T10:37:35+05:30,8.31,24.53,16080180,12135348,3 2 15 180 97 143 96 40 20 9 1801,always [madvise] never,always defer defer+madvise [madvise] never,20,0,0,0,0,0,0,0,0,0,0,0,0
+2026-10-14T10:37:40+05:30,12.71,24.53,16080180,12135488,95 37 7 182 96 142 96 40 20 9 1801,always [madvise] never,always defer defer+madvise [madvise] never,20,0,0,0,0,0,0,0,0,0,0,0,0
+2026-10-14T10:37:45+05:30,12.78,24.53,16080180,12135536,95 38 7 183 96 142 96 40 20 9 1801,always [madvise] never,always defer defer+madvise [madvise] never,20,0,0,0,0,0,0,0,0,0,0,0,0
+2026-10-14T10:37:50+05:30,9.97,24.53,16080180,12135104,27 37 3 178 99 147 97 40 19 9 1801,always [madvise] never,always defer defer+madvise [madvise] never,20,0,0,0,0,0,0,0,0,0,0,0,0
+2026-10-14T10:37:55+05:30,14.39,24.51,16080180,12138256,31 85 96 165 115 160 97 40 20 10 1800,always [madvise] never,always defer defer+madvise [madvise] never,20,0,0,0,0,0,0,0,0,0,0,0,0
+2026-10-14T10:38:00+05:30,30.64,23.68,16080180,12272064,609 251 161 184 341 313 154 66 29 12 1813,always [madvise] never,always defer defer+madvise [madvise] never,20,0,0,0,0,0,0,0,0,0,0,0,0
+2026-10-14T10:38:05+05:30,34.18,23.64,16080180,12278648,385 560 243 234 347 315 154 66 31 12 1813,always [madvise] never,always defer defer+madvise [madvise] never,20,0,0,0,0,0,0,0,0,0,0,0,0
+2026-10-14T10:38:10+05:30,40.76,23.64,16080180,12278516,895 386 343 221 284 318 156 67 31 12 1813,always [madvise] never,always defer defer+madvise [madvise] never,20,0,0,0,0,0,0,0,0,0,0,0,0
+2026-10-14T10:38:15+05:30,43.37,23.63,16080180,12280176,993 476 367 219 286 318 156 67 31 12 1813,always [madvise] never,always defer defer+madvise [madvise] never,20,0,0,0,0,0,0,0,0,0,0,0,0
+2026-10-14T10:38:20+05:30,40.82,23.64,16080180,12279188,804 476 352 219 286 318 156 67 31 12 1813,always [madvise] never,always defer defer+madvise [madvise] never,20,0,0,0,0,0,0,0,0,0,0,0,0
+2026-10-14T10:38:25+05:30,45.38,23.61,16080180,12283052,909 762 413 166 313 317 155 66 32 12 1813,always [madvise] never,always defer defer+madvise [madvise] never,20,0,0,0,0,0,0,0,0,0,0,0,0
+2026-10-14T10:38:30+05:30,38.7,23.62,16080180,12281264,600 627 326 171 334 318 156 66 32 12 1813,always [madvise] never,always defer defer+madvise [madvise] never,20,0,0,0,0,0,0,0,0,0,0,0,0
+2026-10-14T10:38:35+05:30,36.41,23.64,16080180,12278800,560 593 281 130 334 318 156 66 32 12 1813,always [madvise] never,always defer defer+madvise [madvise] never,20,0,0,0,0,0,0,0,0,0,0,0,0

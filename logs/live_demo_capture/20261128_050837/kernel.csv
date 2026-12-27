@@ -1,0 +1,21 @@
+elapsed_seconds,phase,allocated_mib,available_mib,proactiveness
+0.0,idle,0,7160,10
+1.0,idle,0,7124,10
+2.0,idle,0,7122,10
+3.0,idle,0,7123,10
+4.0,idle,0,7124,10
+5.0,idle,0,7124,10
+6.0,idle,0,7127,10
+7.01,idle,0,7128,10
+8.01,idle,0,7131,10
+9.01,idle,0,7133,10
+10.01,idle,0,7134,10
+11.01,idle,0,7132,10
+12.01,idle,0,7133,10
+13.01,idle,0,7138,10
+14.01,idle,0,7140,10
+15.01,bounded load,0,7141,10
+16.03,bounded load,32,7098,10
+17.03,bounded load,32,7097,10
+18.07,bounded load,64,7066,10
+18.43,complete,0,7124,10

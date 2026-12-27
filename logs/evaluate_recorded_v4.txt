@@ -1,0 +1,26 @@
+FRAGTUNE V4 OFFLINE RECORDED-DATA EVALUATION
+No live controller, workload, or kernel setting is changed.
+Baseline rule: 5 samples, maximum range 2.0%
+Pressure match tolerance: 3 seconds
+
+=== Run PID 6221 ===
+Baseline samples in workload baseline phase: 4
+V4 baseline samples required: 5
+Available-sample mean: 772.00 blocks
+Available-sample range: 772–772 blocks
+Range relative to mean: 0.00%
+V4 baseline result: NOT ESTABLISHED
+Reason: insufficient samples or baseline outside stability limit.
+Policy trigger result: NOT EVALUABLE without an accepted baseline.
+Kernel action: NONE
+
+=== Run PID 6428 ===
+Baseline samples in workload baseline phase: 4
+V4 baseline samples required: 5
+Available-sample mean: 772.00 blocks
+Available-sample range: 772–772 blocks
+Range relative to mean: 0.00%
+V4 baseline result: NOT ESTABLISHED
+Reason: insufficient samples or baseline outside stability limit.
+Policy trigger result: NOT EVALUABLE without an accepted baseline.
+Kernel action: NONE

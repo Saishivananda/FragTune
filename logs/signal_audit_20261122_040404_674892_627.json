@@ -1,0 +1,226 @@
+{
+  "configuration": {
+    "counter_source": "/proc/vmstat",
+    "duration_seconds": 4.0,
+    "interval_seconds": 2.0
+  },
+  "controller_scores": {
+    "compaction_cost_score": null,
+    "thp_demand_score": null
+  },
+  "created_at": "2026-11-22T04:04:04+00:00",
+  "interpretation": "Read-only global counter observations. Diagnostic outcome and activity rates do not supply controller score inputs.",
+  "intervals": [
+    {
+      "controller_inputs": {
+        "compaction_cost_score": null,
+        "thp_demand_score": null
+      },
+      "counter_counts_per_second": {
+        "compact_daemon_free_scanned": 0.0,
+        "compact_daemon_migrate_scanned": 0.0,
+        "compact_daemon_wake": 0.0,
+        "compact_fail": 0.0,
+        "compact_free_scanned": 0.0,
+        "compact_isolated": 0.0,
+        "compact_migrate_scanned": 0.0,
+        "compact_stall": 0.0,
+        "compact_success": 0.0,
+        "pgfault": 3.0,
+        "thp_collapse_alloc": 0.0,
+        "thp_collapse_alloc_failed": 0.0,
+        "thp_fault_alloc": 0.0,
+        "thp_fault_fallback": 0.0,
+        "thp_fault_fallback_charge": 0.0
+      },
+      "counter_deltas": {
+        "compact_daemon_free_scanned": 0,
+        "compact_daemon_migrate_scanned": 0,
+        "compact_daemon_wake": 0,
+        "compact_fail": 0,
+        "compact_free_scanned": 0,
+        "compact_isolated": 0,
+        "compact_migrate_scanned": 0,
+        "compact_stall": 0,
+        "compact_success": 0,
+        "pgfault": 6,
+        "thp_collapse_alloc": 0,
+        "thp_collapse_alloc_failed": 0,
+        "thp_fault_alloc": 0,
+        "thp_fault_fallback": 0,
+        "thp_fault_fallback_charge": 0
+      },
+      "duration_seconds": 2.0,
+      "global_compaction_activity": {
+        "daemon_wake_events_per_second": 0.0,
+        "failed_events_per_second": 0.0,
+        "free_scanned_counter_per_second": 0.0,
+        "isolated_counter_per_second": 0.0,
+        "migrate_scanned_counter_per_second": 0.0,
+        "stall_events_per_second": 0.0,
+        "success_events_per_second": 0.0
+      },
+      "khugepaged_collapse_allocation_outcomes": {
+        "failed_allocations": 0,
+        "failure_rate_pct": null,
+        "outcomes": 0,
+        "successful_allocations": 0
+      },
+      "limitations": [
+        "Counters are system-wide and not attributable to a process.",
+        "THP fault counters cover PMD-sized events on this kernel; they do not measure all THP sizes.",
+        "Fallback percentage is an outcome ratio, not demand volume or a THP-demand score.",
+        "Compaction event and scan rates are activity proxies, not elapsed cost or latency.",
+        "The charge-fallback counter is a subset of fallback and is not added to the denominator."
+      ],
+      "thp_fault_outcomes": {
+        "charge_fallback_share_pct": null,
+        "fallback_charge_subset": 0,
+        "fallback_rate_pct": null,
+        "fallbacks": 0,
+        "outcomes": 0,
+        "successful_allocations": 0
+      },
+      "unavailable_counters": {}
+    },
+    {
+      "controller_inputs": {
+        "compaction_cost_score": null,
+        "thp_demand_score": null
+      },
+      "counter_counts_per_second": {
+        "compact_daemon_free_scanned": 0.0,
+        "compact_daemon_migrate_scanned": 0.0,
+        "compact_daemon_wake": 0.0,
+        "compact_fail": 0.0,
+        "compact_free_scanned": 0.0,
+        "compact_isolated": 0.0,
+        "compact_migrate_scanned": 0.0,
+        "compact_stall": 0.0,
+        "compact_success": 0.0,
+        "pgfault": 0.0,
+        "thp_collapse_alloc": 0.0,
+        "thp_collapse_alloc_failed": 0.0,
+        "thp_fault_alloc": 0.0,
+        "thp_fault_fallback": 0.0,
+        "thp_fault_fallback_charge": 0.0
+      },
+      "counter_deltas": {
+        "compact_daemon_free_scanned": 0,
+        "compact_daemon_migrate_scanned": 0,
+        "compact_daemon_wake": 0,
+        "compact_fail": 0,
+        "compact_free_scanned": 0,
+        "compact_isolated": 0,
+        "compact_migrate_scanned": 0,
+        "compact_stall": 0,
+        "compact_success": 0,
+        "pgfault": 0,
+        "thp_collapse_alloc": 0,
+        "thp_collapse_alloc_failed": 0,
+        "thp_fault_alloc": 0,
+        "thp_fault_fallback": 0,
+        "thp_fault_fallback_charge": 0
+      },
+      "duration_seconds": 2.0,
+      "global_compaction_activity": {
+        "daemon_wake_events_per_second": 0.0,
+        "failed_events_per_second": 0.0,
+        "free_scanned_counter_per_second": 0.0,
+        "isolated_counter_per_second": 0.0,
+        "migrate_scanned_counter_per_second": 0.0,
+        "stall_events_per_second": 0.0,
+        "success_events_per_second": 0.0
+      },
+      "khugepaged_collapse_allocation_outcomes": {
+        "failed_allocations": 0,
+        "failure_rate_pct": null,
+        "outcomes": 0,
+        "successful_allocations": 0
+      },
+      "limitations": [
+        "Counters are system-wide and not attributable to a process.",
+        "THP fault counters cover PMD-sized events on this kernel; they do not measure all THP sizes.",
+        "Fallback percentage is an outcome ratio, not demand volume or a THP-demand score.",
+        "Compaction event and scan rates are activity proxies, not elapsed cost or latency.",
+        "The charge-fallback counter is a subset of fallback and is not added to the denominator."
+      ],
+      "thp_fault_outcomes": {
+        "charge_fallback_share_pct": null,
+        "fallback_charge_subset": 0,
+        "fallback_rate_pct": null,
+        "fallbacks": 0,
+        "outcomes": 0,
+        "successful_allocations": 0
+      },
+      "unavailable_counters": {}
+    }
+  ],
+  "kernel_interfaces_written": false,
+  "probe": "fragtune global THP and compaction counter audit",
+  "samples": [
+    {
+      "counters": {
+        "compact_daemon_free_scanned": 0,
+        "compact_daemon_migrate_scanned": 0,
+        "compact_daemon_wake": 0,
+        "compact_fail": 0,
+        "compact_free_scanned": 0,
+        "compact_isolated": 0,
+        "compact_migrate_scanned": 0,
+        "compact_stall": 0,
+        "compact_success": 0,
+        "pgfault": 1624120,
+        "thp_collapse_alloc": 0,
+        "thp_collapse_alloc_failed": 0,
+        "thp_fault_alloc": 0,
+        "thp_fault_fallback": 21492,
+        "thp_fault_fallback_charge": 0
+      },
+      "elapsed_seconds": 0.0,
+      "timestamp": "2026-11-22T04:04:00.674+00:00"
+    },
+    {
+      "counters": {
+        "compact_daemon_free_scanned": 0,
+        "compact_daemon_migrate_scanned": 0,
+        "compact_daemon_wake": 0,
+        "compact_fail": 0,
+        "compact_free_scanned": 0,
+        "compact_isolated": 0,
+        "compact_migrate_scanned": 0,
+        "compact_stall": 0,
+        "compact_success": 0,
+        "pgfault": 1624126,
+        "thp_collapse_alloc": 0,
+        "thp_collapse_alloc_failed": 0,
+        "thp_fault_alloc": 0,
+        "thp_fault_fallback": 21492,
+        "thp_fault_fallback_charge": 0
+      },
+      "elapsed_seconds": 2.0,
+      "timestamp": "2026-11-22T04:04:02.674+00:00"
+    },
+    {
+      "counters": {
+        "compact_daemon_free_scanned": 0,
+        "compact_daemon_migrate_scanned": 0,
+        "compact_daemon_wake": 0,
+        "compact_fail": 0,
+        "compact_free_scanned": 0,
+        "compact_isolated": 0,
+        "compact_migrate_scanned": 0,
+        "compact_stall": 0,
+        "compact_success": 0,
+        "pgfault": 1624126,
+        "thp_collapse_alloc": 0,
+        "thp_collapse_alloc_failed": 0,
+        "thp_fault_alloc": 0,
+        "thp_fault_fallback": 21492,
+        "thp_fault_fallback_charge": 0
+      },
+      "elapsed_seconds": 4.0,
+      "timestamp": "2026-11-22T04:04:04.674+00:00"
+    }
+  ]
+}
