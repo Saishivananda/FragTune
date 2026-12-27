@@ -1,5 +1,7 @@
 # FragTune
 
+[![Tests](https://github.com/Saishivananda/FragTune/actions/workflows/tests.yml/badge.svg)](https://github.com/Saishivananda/FragTune/actions/workflows/tests.yml)
+
 **Workload-aware proactive memory compaction for Linux.**
 
 FragTune is a two-person operating systems course project exploring adaptive control of Linux memory compaction through `vm.compaction_proactiveness`. It combines memory telemetry, fail-closed policy decisions, guarded actuation, an interactive terminal controller, a read-only web dashboard, and reproducible experiments.
@@ -63,13 +65,28 @@ FragTune runs on Linux, including Ubuntu under WSL2. Use Python 3.10 or newer; t
 
 There are no third-party Python dependencies. No package installation or root privileges are required for the default read-only monitoring and dashboard modes.
 
-Open a terminal in the downloaded or cloned FragTune repository and check your environment:
+Open a Linux terminal (on Windows, open Ubuntu via WSL2 rather than PowerShell). With Git installed, clone the project and enter its directory:
+
+```sh
+git clone https://github.com/Saishivananda/FragTune.git
+cd FragTune
+```
+
+Alternatively, download the ZIP from GitHub, extract it, and open a terminal in the extracted repository. Check your environment:
 
 ```sh
 python3 --version
 python3 src/fragtune_cli.py capabilities
 python3 src/fragtune_cli.py readiness
 ```
+
+To open the actual local dashboard, run:
+
+```sh
+python3 src/fragtune_cli.py dashboard --host 127.0.0.1 --port 8765
+```
+
+Leave the terminal running and open [http://localhost:8765](http://localhost:8765/) in your browser. Select Live mode to see local Linux telemetry. Press Ctrl+C in the terminal to stop the server. The GitHub Pages demo cannot access live telemetry, even on a computer with FragTune installed.
 
 The optional live sysctl actuator and stress experiments are intended for an isolated, backed-up Linux test VM. Follow the [VM runbook](docs/RUN_ON_VM.md) before enabling them.
 
