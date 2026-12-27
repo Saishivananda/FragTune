@@ -2,7 +2,7 @@
 
 **Workload-aware proactive memory compaction for Linux.**
 
-FragTune is an operating systems course project exploring adaptive control of Linux memory compaction through `vm.compaction_proactiveness`. It combines memory telemetry, fail-closed policy decisions, guarded actuation, an interactive terminal controller, a read-only web dashboard, and reproducible experiments.
+FragTune is a two-person operating systems course project exploring adaptive control of Linux memory compaction through `vm.compaction_proactiveness`. It combines memory telemetry, fail-closed policy decisions, guarded actuation, an interactive terminal controller, a read-only web dashboard, and reproducible experiments.
 
 ## Adaptive policies
 
@@ -10,6 +10,12 @@ FragTune is an operating systems course project exploring adaptive control of Li
 | --- | --- |
 | V6 | Weighted benefit/pressure score, hysteresis, three-sample dwell, and compaction-cost brake. |
 | V7 | Retains V6 safety gates, escalates quickly on pressure signals, de-escalates slowly, and floors the low mode at the startup setting. |
+
+## Interactive browser demo
+
+Explore FragTune's original dashboard using precomputed, synthetic trajectories produced by its own Python simulator (six workloads and five policies). The static demo supports playback, stepping, speed changes, reset, and scenario/policy selection. It never reads a visitor's kernel or performs sysctl writes. These simulation results are not live or measured benchmark data.
+
+Open the [interactive demo source](docs/demo/index.html) after cloning the repository, or learn how it works in [the demo guide](docs/demo/README.md).
 
 ## Dashboard preview
 
@@ -121,3 +127,9 @@ The [GitHub Actions workflow](.github/workflows/tests.yml) runs the active unit 
 - `proactiveness_actuator.py` bounds values (`<= 80`), enforces a configurable cooldown (`--min-change-interval-seconds`, default `60s`, floor `5s`), verifies writes, rolls back on error, and restores the startup setting on exit, `SIGINT`, and `SIGTERM`.
 
 See `docs/ARCHITECTURE.md`, `docs/FRAGTUNE_READINESS_REPORT.md`, `docs/FRAGTUNE_FINAL_PROJECT_REPORT.md`, and `docs/RUN_ON_VM.md` for full details.
+
+
+## Project contributors
+
+- Sai Shiva Nanda Reddy ([Saishivananda](https://github.com/Saishivananda))
+- Challari Teja Prakash

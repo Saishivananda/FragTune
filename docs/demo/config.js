@@ -1,0 +1,1 @@
+window.FRAGTUNE_DEMO_CONFIG = {"weights":{"pressure":0.35,"high_order_loss":0.35,"low_order_share":0.15,"thp_demand":0.15},"thresholds":{"down_medium":30.0,"up_medium":40.0,"down_high":60.0,"up_high":75.0},"cost_brake_threshold":60.0,"min_dwell_samples":3,"actuator_min_change_interval_default_seconds":60.0,"dashboard_actuates":false};
