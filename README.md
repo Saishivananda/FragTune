@@ -15,7 +15,7 @@ FragTune is a two-person operating systems course project exploring adaptive con
 
 Explore FragTune's original dashboard using precomputed, synthetic trajectories produced by its own Python simulator (six workloads and five policies). The static demo supports playback, stepping, speed changes, reset, and scenario/policy selection. It never reads a visitor's kernel or performs sysctl writes. These simulation results are not live or measured benchmark data.
 
-Open the [interactive demo source](docs/demo/index.html) after cloning the repository, or learn how it works in [the demo guide](docs/demo/README.md).
+**[Launch the interactive dashboard](https://saishivananda.github.io/FragTune/demo/)** — no installation needed. You can also open the [local demo source](docs/demo/index.html) after cloning the repository; see [the demo guide](docs/demo/README.md).
 
 ## Dashboard preview
 
